@@ -229,7 +229,7 @@ Update security groups with rules to allow traffic between the VPN and Gateway a
 {: #howto-privateendpoints-vpn4}
 
 1. Create a VPN Gateway in the VPC.
-2. Use [strongSwan](https://www.strongswan.org/), a popular VPN Gatewayto simulate an on-premise VPN Gateway.
+2. Use [strongSwan](https://www.strongswan.org/), a popular VPN Gateway to simulate an on-premise VPN Gateway.
 3. Configure DNS resolution to route queries through {{site.data.keyword.cloud_notm}} DNS resolver.
 
 ### Step 5: Log in to the network
