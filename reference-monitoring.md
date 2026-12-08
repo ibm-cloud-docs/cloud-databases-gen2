@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-08-20"
+lastupdated: "2026-12-08"
 
 keywords: monitoring
 
@@ -17,9 +17,11 @@ subcollection: cloud-databases-gen 2
 [Gen 2]{: tag-purple}
 
 
-Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flows to. For more information, see [IBM Cloud Metrics Routing](https://cloud.ibm.com/docs/metrics-router).
+Monitor the health and resource usage of Gen 2 database instances by enabling Platform Metrics and viewing the available metrics.
+{: shortdesc}
 
-You can then access your monitoring dashboard for each region from the {{site.data.keyword.monitoringfull_notm}} area in the [Cloud console](https://cloud.ibm.com/) (under Observability).
+Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flows to. For more information, see [IBM Cloud Metrics Routing](https://cloud.ibm.com/docs/metrics-router){: external}.
+You can then access your monitoring dashboard for each region from the {{site.data.keyword.monitoringfull_notm}} area in the [Cloud console](https://cloud.ibm.com/){: external} (under Observability).
 
 {{site.data.keyword.monitoringfull_notm}} is available for instances in every region. Instances in Multi-zone Regions (MZRs) - `eu-gb`, `eu-de`, `us-east`, `us-south`, `jp-tok`, `au-syd` - have their metrics in the same region.
 If you have instances that are in a Single-zone Region (SZR) (e.g. `che01`) then your logs are forwarded to an {{site.data.keyword.monitoringfull_notm}} instance in another region. You need to provision monitoring instances in the region where your metrics are forwarded to. Metrics for instances in `che01` go to `jp-tok`.
@@ -44,7 +46,7 @@ We recommend that you use this metric to track historical CPU allocation over ti
 
 The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 core's worth of CPU seconds out of your available 8 cores.
 
-The title of this metric specifies "data only available with dedicated cores," which is an anachronism. This panel now displays information about instances using the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model; however, it will not display information about any instances on the legacy hosting model once referred to as "dedicated cores." Dedicated cores were deprecated during the hosting model transition outlined [here](https://cloud.ibm.com/docs/cloud-databases?topic=cloud-databases-hosting-model-transition), so there should be no instances using the hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#cpu-used-per-member-all-instance-types).
+The title of this metric specifies "data only available with dedicated cores," which is an anachronism. This panel now displays information about instances using the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model; however, it will not display information about any instances on the legacy hosting model once referred to as "dedicated cores." The hosting model transition deprecated dedicated cores, so no instances use the legacy hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#cpu-used-per-member-all-instance-types).
 {: note}
 
 ### CPU used per member (all instance types)
@@ -700,6 +702,7 @@ Alert when OOM events occured in the last 5 minutes:
 ```promql
 avg_over_time(ibm_databases_for_postgresql_out_of_memory_rate[5m]) > 0
 ```
+{: codeblock}
 
 ##### Usage example 2: instance-specific monitoring
 {: #ibm_databases_for_postgresql_out_of_memory_rate_ex2}
@@ -710,11 +713,13 @@ Warning alert (10-minute window):
 ```promql
 avg_over_time(ibm_databases_for_postgresql_out_of_memory_rate[10m]) > 0
 ```
+{: codeblock}
 
 Critical alert (15-minute window with higher threshold):
 ```promql
 avg_over_time(ibm_databases_for_postgresql_out_of_memory_rate[15m]) > 0.1
 ```
+{: codeblock}
 
 Scope to specific instance:
 ```promql
@@ -724,6 +729,7 @@ avg_over_time(
   }[10m]
 ) > 0
 ```
+{: codeblock}
 
 Alert on sustained non-zero values rather than single spikes. Combine with memory utilization metrics for better signal quality. Repeated OOM activity indicates scaling or workload tuning might be required.
 {: note}
@@ -1915,7 +1921,7 @@ Higher number of client connections can impact performance of the Redis instance
 #### Redis rejected connections
 {: #ibm_databases_for_redis_rejected_connections}
 
-Number of connections rejected because of maxclients limit. Read more about [Managing connections](https://cloud.ibm.com/docs/databases-for-redis?topic=databases-for-redis-managing-redis-connections).
+Number of connections rejected because of maxclients limit. Read more about [Managing connections](https://cloud.ibm.com/docs/databases-for-redis?topic=databases-for-redis-managing-redis-connections){: external}.
 
 | Metadata | Description |
 |----------|-------------|

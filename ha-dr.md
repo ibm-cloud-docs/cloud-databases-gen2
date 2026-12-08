@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-29"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -18,8 +18,11 @@ keywords: HA for cloud-databases, DR for cloud-databases, high availability for 
 [Gen 2]{: tag-purple}
 
 
-This document reflects general availability for Gen 2 {{site.data.keyword.databases-for}}, which are progressively rolling out across new regions. You can track regional availability [here](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2).
-{: .note}
+Learn how Gen 2 database instances stay available through multizone regions, replication, backups, and application-level high availability.
+{: shortdesc}
+
+This document reflects general availability for Gen 2 {{site.data.keyword.databases-for}}, which are progressively rolling out across new regions. You can track regional availability in [Overview of Gen 1 (Classic) and Gen 2 (VPC)](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2).
+{: note}
 
 ## Regions
 {: #regions-ha}
@@ -55,7 +58,7 @@ Because {{site.data.keyword.databases-for}} is a managed service, regular update
 
 Your applications must be designed to handle temporary interruptions to the database, implement error handling for failed database commands, and implement retry logic to recover from a temporary interruption.
 
-Several minutes of database unavailability or connection interruptions are not expected. Open a [support ticket](https://cloud.ibm.com/unifiedsupport/cases/add) with details if you have time periods longer than a minute with no connectivity so we can investigate.
+Several minutes of database unavailability or connection interruptions are not expected. Open a [support ticket](https://cloud.ibm.com/unifiedsupport/cases/add){: external} with details if you have time periods longer than a minute with no connectivity so we can investigate.
 
 If you have deployments in more than one region, you must provision {{site.data.keyword.monitoringlong}} and enable platform metrics in each region. For more information, see [{{site.data.keyword.monitoringlong_notm}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-monitoring) integration.
 

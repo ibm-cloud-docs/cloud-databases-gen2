@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-29"
+lastupdated: "2026-12-08"
 
 keywords: logging, monitoring, metrics
 
@@ -17,8 +17,10 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
-Your Gen 2 {{site.data.keyword.databases-for}} instance will have up to five critical alerts auto-enabled for each {{site.data.keyword.databases-for}} instance when platform metrics are active. These alerts track key resources, such as memory, CPU, and disk I/O, with notifications sent to the account owner's email.
+Learn which critical alerts are enabled automatically for Gen 2 instances and how to set up logging and monitoring.
+{: shortdesc}
 
+Your Gen 2 {{site.data.keyword.databases-for}} instance will have up to five critical alerts auto-enabled for each {{site.data.keyword.databases-for}} instance when platform metrics are active. These alerts track key resources, such as memory, CPU, and disk I/O, with notifications sent to the account owner's email.
 - Use **{{site.data.keyword.mon_full}}** to gain operational visibility into the performance and health of your applications, services, and platforms. For more information, see {{site.data.keyword.databases-for}} [{{site.data.keyword.mon_full}} integration](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-monitoring).
 
 - Use the **{{site.data.keyword.logs_full}}** service to capture a record of your {{site.data.keyword.databases-for}} activities and manage logs including audit and operational events. For more information, see {{site.data.keyword.databases-for}} [{{site.data.keyword.atracker_full}}](/docs/cloud-databases-gen2).

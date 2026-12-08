@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -17,8 +17,10 @@ keywords: backups, new deployment, source deployment, backup, back up, ondemand 
 
 [Gen 2]{: tag-purple}
 
-{{site.data.keyword.databases-for}} Gen 2 provides automated daily backups and on-demand backups for your database instances. Backups are encrypted either with an automatic key or your own key if you use Bring Your Own Key (BYOK). You can restore a backup to a new instance of {{site.data.keyword.databases-for}}.
+Create, view, and restore the automated daily and on-demand backups of your Gen 2 database instances.
 {: shortdesc}
+
+{{site.data.keyword.databases-for}} Gen 2 provides automated daily backups and on-demand backups for your database instances. Backups are encrypted either with an automatic key or your own key if you use Bring Your Own Key (BYOK). You can restore a backup to a new instance of {{site.data.keyword.databases-for}}.
 
 This topic covers backup management for all Gen 2 {{site.data.keyword.databases-for}} services except {{site.data.keyword.databases-for-mysql}}. For {{site.data.keyword.databases-for-mysql}}, see [independent backups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-independent-backups).
 {: important}

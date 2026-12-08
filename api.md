@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-07-17"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -18,7 +18,10 @@ keywords: api
 [Gen 2]{: tag-purple}
 
 
-The {{site.data.keyword.databases-for}} API generally utilizes the [Resource Controller API](https://cloud.ibm.com/apidocs/resource-controller/resource-controller#intro) for operation purposes. Use this API document to work with your data services.
+Use the Resource Controller API to work with your Gen 2 database instances, including authentication and the available operations.
+{: shortdesc}
+
+The {{site.data.keyword.databases-for}} API generally utilizes the [Resource Controller API](https://cloud.ibm.com/apidocs/resource-controller/resource-controller#intro){: external} for operation purposes. Use this API document to work with your data services.
 {: note}
 
 ## Authentication
@@ -73,7 +76,7 @@ No endpoint currently implements rate limiting.
 ## Methods
 {: #api-methods}
 
-#### List all deployed products
+### List all deployed products
 {: #api-methods-list-deployed}
 
 Returns a list of all deployed cloud services.

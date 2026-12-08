@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 keywords: maintenance window, maintenance start time, scheduled maintenance, emergency maintenance, postgresql maintenance window, mongodb maintenance window
 
@@ -17,8 +17,10 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
-Set the days and start time for maintenance on your deployment. {{site.data.keyword.databases-for}} controls the duration of the maintenance window, and all maintenance work is completed or stopped within 4 hours of your scheduled start time.
+Set the days and start time of the maintenance window for your Gen 2 database deployment.
 {: shortdesc}
+
+Set the days and start time for maintenance on your deployment. {{site.data.keyword.databases-for}} controls the duration of the maintenance window, and all maintenance work is completed or stopped within 4 hours of your scheduled start time.
 
 ## Availability
 {: #maintenance-windows-availability}
@@ -77,7 +79,7 @@ For example, if your maintenance start time is 02:00 UTC:
 |------------|--------------|
 | 02:00 - 6:00 | Maintenance begins, and maintenance activities are initiated. Your deployment might switch over to a new primary, and your applications might need to reconnect.|
 | By 06:00 | All maintenance work is completed or stopped. |
-{: caption="Example maintenance window with a start time of 02:00 UTC" caption-side="bottom"}
+{: caption="Example maintenance window that starts at 2 AM UTC" caption-side="bottom"}
 
 When you choose a start time, plan for the full 4-hour window, not just the start time. Choose a time when your application has the least traffic and your operations team is available.
 

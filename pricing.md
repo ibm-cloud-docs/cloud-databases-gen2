@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2025, 2026
-lastupdated: "2026-11-24"
+lastupdated: "2026-12-08"
 
 keywords: gen 2, pricing
 
@@ -16,6 +16,9 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
+
+Learn how the cost of a Gen 2 database instance is determined by the database, vCPU, RAM, disk storage, and backup size and retention.
+{: shortdesc}
 
 The charge for an {{site.data.keyword.databases-for}} instance is determined by the following five factors:
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -17,8 +17,10 @@ keywords: isolated compute, host size, vcpu, ram
 
 [Gen 2]{: tag-purple}
 
-{{site.data.keyword.databases-for}} (on Gen 2 platform) offers an isolated compute hosting model designed for enterprise-grade workloads that demand high performance, security, and dedicated resources.
+Use isolated compute to run Gen 2 database instances on dedicated hosts for high-performance, secure enterprise workloads.
 {: shortdesc}
+
+{{site.data.keyword.databases-for}} (on Gen 2 platform) offers an isolated compute hosting model designed for enterprise-grade workloads that demand high performance, security, and dedicated resources.
 
 The isolated compute hosting model provisions your database on a single-tenant virtual machine, providing hypervisor-level isolation and dedicated storage bandwidth. This model is ideal for workloads that demand consistent performance, security, and compliance.
 
@@ -52,7 +54,7 @@ Both profile types run on single-tenant compute instances with hypervisor-level 
 
 Each machine profile offers size options with defined CPU and RAM. This machine will be exclusively assigned to running your database instance. Storage is configured separately, allowing disk and IOPS customization.
 
-Scale your database and change your machine size using your preferred method: the [Cloud Databases CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), the [Cloud Databases API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api), or using [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database).
+Scale your database and change your machine size using your preferred method: the [Cloud Databases CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), the [Cloud Databases API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api), or using [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database){: external}.
 
 ## Size selections in the UI
 {: #isolated-compute-sizing-ui}

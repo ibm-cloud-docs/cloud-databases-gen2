@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-11-27"
+lastupdated: "2026-12-08"
 
 keywords: independent backups, backup portability, data portability, cloud databases
 
@@ -16,8 +16,10 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
-Independent backups preserves database data independently of the lifecycle of the original deployment. To move data outside of {{site.data.keyword.cloud_notm}}, restore an independent backup to a supported database deployment and use database-native export tools to create a portable copy of your data.
+Move your data out of {{site.data.keyword.cloud_notm}} by restoring an independent backup and exporting it with database-native tools.
 {: shortdesc}
+
+Independent backups preserve database data independently of the lifecycle of the original deployment. To move data outside of {{site.data.keyword.cloud_notm}}, restore an independent backup to a supported database deployment and use database-native export tools to create a portable copy of your data.
 
 ## Responsibilities
 {: #data-portability-responsibilities}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-08"
 
 keywords: ICD Gen 2 FAQ
 
@@ -18,6 +18,9 @@ subcollection: cloud-databases-gen2
 {: support}
 
 [Gen 2]{: tag-purple}
+
+Find answers about how Gen 2 on {{site.data.keyword.cloud_notm}} VPC differs from Gen 1 on Classic infrastructure.
+{: shortdesc}
 
 ## Overview
 {: #faq-overview}

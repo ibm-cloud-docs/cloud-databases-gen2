@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-12-08"
 
 keywords: activity tracker
 
@@ -20,12 +20,14 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
-{{site.data.keyword.cloud}} services, such as {{site.data.keyword.databases-for}}, generate activity tracking events that capture changes to the state of a service. These events help you identify critical actions, investigate unusual activity, and support audit and compliance efforts.
+View the activity tracking events that Gen 2 database instances generate to investigate unusual activity and support audits.
 {: shortdesc}
+
+{{site.data.keyword.cloud}} services, such as {{site.data.keyword.databases-for}}, generate activity tracking events that capture changes to the state of a service. These events help you identify critical actions, investigate unusual activity, and support audit and compliance efforts.
 
 With [{{site.data.keyword.atracker_full}}](/docs/atracker?topic=atracker-about), you can direct these events to specific destinations by configuring targets and routes, giving you control over how auditing data is collected and where it is sent. This enables timely investigation of abnormal activity, supports security and compliance needs, and helps meet regulatory audit requirements.
 
-You need an [{{site.data.keyword.logs_full}}](https://cloud.ibm.com/observability/logging) instance to visualize and alert on events that are generated in your account and routed by {{site.data.keyword.atracker_full_notm}}.
+You need an [{{site.data.keyword.logs_full}}](https://cloud.ibm.com/observability/logging){: external} instance to visualize and alert on events that are generated in your account and routed by {{site.data.keyword.atracker_full_notm}}.
 {: note}
 
 ## Locations where activity tracking events are generated
@@ -85,14 +87,14 @@ Create an {{site.data.keyword.logs_full_notm}} instance and configure {{site.dat
 
 
 
-Deploy an [{{site.data.keyword.logs_full_notm}}](https://cloud.ibm.com/observability/logging) instance to visualize and alert on events that are generated in your account and routed by {{site.data.keyword.atracker_full_notm}} to an {{site.data.keyword.logs_full_notm}} instance.
+Deploy an [{{site.data.keyword.logs_full_notm}}](https://cloud.ibm.com/observability/logging){: external} instance to visualize and alert on events that are generated in your account and routed by {{site.data.keyword.atracker_full_notm}} to an {{site.data.keyword.logs_full_notm}} instance.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the {{site.data.keyword.databases-for}} dashboard
 {: #log-launch-integrated}
 
 
 
-Select your [{{site.data.keyword.databases-for}}](https://cloud.ibm.com/databases-overview/resources) instance from the databases resource list. Then click on _Overview_ and scroll to the _Observability_ section. Click on *{{site.data.keyword.logs_full_notm}}* to view your logging instances. Click on _Open Dashboard_ to access the logs.
+Select your [{{site.data.keyword.databases-for}}](https://cloud.ibm.com/databases-overview/resources){: external} instance from the databases resource list. Then click on _Overview_ and scroll to the _Observability_ section. Click on *{{site.data.keyword.logs_full_notm}}* to view your logging instances. Click on _Open Dashboard_ to access the logs.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the Observability page
 {: #log-launch-standalone}

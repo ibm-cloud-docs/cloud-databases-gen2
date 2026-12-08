@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -20,8 +20,10 @@ keywords: independent backups, decoupled backups, backup lifecycle, backup manag
 Independent backups are currently available only for {{site.data.keyword.databases-for-postgresql}}, {{site.data.keyword.databases-for-mongodb}}, {{site.data.keyword.databases-for-redis}}, {{site.data.keyword.databases-for-elasticsearch}},  and {{site.data.keyword.databases-for-mysql}}.
 {: important}
 
-Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle, allowing you to retain backup data even after the source database instance is deleted. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#independent-backups-billing).
+Understand independent backups, which are separate service instances that keep your backup data after the source database is deleted.
 {: shortdesc}
+
+Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle, allowing you to retain backup data even after the source database instance is deleted. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#independent-backups-billing).
 
 ## What are independent backups?
 {: #what-are-independent-backups}
@@ -134,7 +136,7 @@ This helps you identify backups that might need cleanup or long-term retention.
 
 Independent backups appear as separate service instances in your {{site.data.keyword.cloud_notm}} Resource List:
 
-1. Navigate to your [Resource List](https://cloud.ibm.com/resources).
+1. Navigate to your [Resource List](https://cloud.ibm.com/resources){: external}.
 2. Filter by service type to show backup instances.
 3. Click on a backup instance to view details and manage its lifecycle.
 
@@ -791,7 +793,7 @@ Be aware of the following limitations:
 - On-demand backup on MySQL is not supported.
 
 ## Next steps
-{: #independent-backups-next-steps}
+{: #independent-backups-next-steps-resources}
 
 - Learn about [backup pricing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-backup).
 - Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq#faq-backups).

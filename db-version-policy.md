@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-24"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -17,8 +17,10 @@ keywords: version for cloud-databases, database version, end of life, end-of-lif
 
 [Gen 2]{: tag-purple}
 
-This topic describes the versioning policy for {{site.data.keyword.databases-for}} Gen 2. For the versioning policy for Gen 1, see [Versioning policy for Gen 1](/docs/cloud-databases?topic=cloud-databases-versioning-policy).
+Learn how Gen 2 database versions are released, supported, and retired, and how to plan for version end of life.
+{: shortdesc}
 
+This topic describes the versioning policy for {{site.data.keyword.databases-for}} Gen 2. For the versioning policy for Gen 1, see [Versioning policy for Gen 1](/docs/cloud-databases?topic=cloud-databases-versioning-policy).
 {{site.data.keyword.databases-for}} Gen 2 is the strategic platform for future database version adoption. Compare how versions are managed on each platform.
 
 | Platform | Versioning policy |
