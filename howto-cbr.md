@@ -2,7 +2,7 @@
 
 copyright:
   years:  2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 keywords: restricting access to cloud databases, restricting access to ICD, Elasticsearch cbr, mongodb cbr, postgresql cbr, redis cbr, mysql cbr, rabbitmq cbr, valkey cbr
 
@@ -18,8 +18,10 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
-Context-based restrictions give account owners and administrators the ability to define and enforce access restrictions for {{site.data.keyword.cloud}} resources based on the context of access requests. Access to {{site.data.keyword.databases-for}} resources can be controlled with context-based restrictions and Identity and Access Management (IAM) policies.
+Use context-based restrictions with IAM policies to control access to your Gen 2 database instances.
 {: shortdesc}
+
+Context-based restrictions give account owners and administrators the ability to define and enforce access restrictions for {{site.data.keyword.cloud}} resources based on the context of access requests. Access to {{site.data.keyword.databases-for}} resources can be controlled with context-based restrictions and Identity and Access Management (IAM) policies.
 
 These restrictions work with traditional IAM policies, which are based on identity, to provide an extra layer of protection. Unlike IAM policies, context-based restrictions don't assign access. Context-based restrictions check that an access request comes from an allowed context that you configure. Since both IAM access and context-based restrictions enforce access, context-based restrictions offer protection even in the face of compromised or mismanaged credentials. For more information, see [What are context-based restrictions](/docs/account?topic=account-context-restrictions-whatis).
 
@@ -55,6 +57,7 @@ Instance
 :   Protects a specific instance. If you include an instance in your context-based restrictions rule, resources in the network zones that you associate with the rule can interact only with resources in that instance. Scoping a rule to a specific instance is available only for rules that protect the cluster API type. If you use the CLI, you can specify the `--service-instance` option to protect instances in a specific resource group. If you use the UI, you can specify the *Service instance* in the resource attributes.
 
 ### Using the Command Line Interface (CLI)
+{: #cbr-cli-overview}
 {: cli}
 
 You can create and manage context-based restrictions with the IBM Cloud CLI by [installing the context-based restrictions CLI plug-in](/docs/cli?topic=cli-cbr-plugin).
@@ -98,7 +101,7 @@ Create a zone by using a command like:
 ```sh
 ibmcloud cbr zone-create --addresses=1.1.1.1,5.5.5.5 --name=NAME
 ```
-{: .pre}
+{: pre}
 
 ### Creating network zones in Terraform
 {: #zones-tf}
@@ -108,7 +111,7 @@ To create zones in Terraform, follow the instructions in the [IBM Cloud Terrafor
 
 Example Terraform script to create a CBR zone:
 
-```sh
+```terraform
 resource "ibm_cbr_zone" "cbr_zone" {
   account_id = "12ab34cd56ef78ab90cd12ef34ab56cd"
   addresses {
@@ -135,6 +138,7 @@ resource "ibm_cbr_zone" "cbr_zone" {
   name = "an example of zone"
 }
 ```
+{: codeblock}
 
 Alternatively, you can also use [Terraform IBM Modules (TIM) for CBR Zone](https://registry.terraform.io/modules/terraform-ibm-modules/cbr/ibm/latest/submodules/cbr-zone-module){: external} to create a zone for context-based restrictions or update addresses in an existing zone.
 
@@ -161,14 +165,14 @@ Update a zone by using a command like:
 ```sh
 ibmcloud cbr zone-update ZONE_ID --addresses=1.2.3.4 --name=NAME
 ```
-{: .pre}
+{: pre}
 
 Updating requires the `ZONE_ID`, not the zone name. Use the following command to list your zones and retrieve the relevant `ZONE_ID`:
 
 ```sh
 ibmcloud cbr zones
 ```
-{: .pre}
+{: pre}
 
 The `zone-update` command is an overwrite. Include all of the fields that are required as if you are creating the rule from scratch. If you omit any required fields, the rule overwrites those missing fields as empty, and the rule might fail because some of those fields are required, regardless of whether they are changing the rule. {: .important}
 
@@ -181,7 +185,7 @@ Delete a zone by using a command like:
 ```sh
 ibmcloud cbr zone-delete ZONE_ID
 ```
-{: .pre}
+{: pre}
 
 ## Creating rules
 {: #rules}
@@ -238,20 +242,20 @@ To create a rule in the CLI, you need the appropriate {{site.data.keyword.databa
 * `messages-for-rabbitmq`
 
 
-All the other parameters that follow are explained in the [CBR plugin reference guide](https://cloud.ibm.com/docs/account?topic=account-cbr-plugin#cbr-rules-cli).
+All the other parameters that follow are explained in the [CBR plugin reference guide](https://cloud.ibm.com/docs/account?topic=account-cbr-plugin#cbr-rules-cli){: external}.
 
 Example command for creating a CBR Rule:
 
 ```sh
 ibmcloud cbr rule-create --enforcement-mode enabled --context-attributes "networkZoneId=ZONE_ID" --resource-group-id RESOURCE_GROUP_ID --service-name SERVICE_NAME --service-instance SERVICE_INSTANCE --api-types crn:v1:bluemix:public:context-based-restrictions::::api-type:data-plane --description DESCRIPTION
 ```
-{: .pre}
+{: pre}
 
 The only `api-type` option currently supported by {{site.data.keyword.databases-for}} is  **Data plane**.
-{: .note}
+{: note}
 
 *Report-only* is not available for {{site.data.keyword.databases-for}}.
-{: .important}
+{: important}
 
 ### Update rules in the CLI
 {: #update-rules-cli}
@@ -262,17 +266,17 @@ Example command for updating a CBR rule:
 ```sh
 ibmcloud cbr rule-update RULE_ID --enforcement-mode disabled --context-attributes="networkZoneId=ZONE_ID" --resource-group-id RESOURCE_GROUP_ID --service-name SERVICE_NAME --api-types crn:v1:bluemix:public:context-based-restrictions::::api-type:data-plane --description DESCRIPTION
 ```
-{: .pre}
+{: pre}
 
 The `rule-update` command is an overwrite. Include all of the fields that are required as if you are creating the rule from scratch. If you omit any required fields, the rule overwrites those missing fields as empty, and the rule might fail because some of those fields are required, regardless of whether they are changing the rule.
-{: .important}
+{: important}
 
 Updating requires the `RULE_ID`, not the rule name. Use the following command to list your rules and retrieve the relevant `RULE_ID`:
 
 ```sh
 ibmcloud cbr rules
 ```
-{: .pre}
+{: pre}
 
 ### Delete rules in the CLI
 {: #delete-rules-cli}
@@ -283,10 +287,10 @@ Delete a rule by using a command like:
 ```sh
 ibmcloud cbr rule-delete RULE_ID
 ```
-{: .pre}
+{: pre}
 
 Use `ibmcloud cbr COMMAND --help` for a full list of options and parameters. For example, `ibmcloud cbr rule-create --help` outputs parameters for rule creation.
-{: .tip}
+{: tip}
 
 
 

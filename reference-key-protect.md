@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -17,9 +17,11 @@ keywords: bring your own key, byok, cryptoshredding, key rotation, key rotation 
 [Gen 2]{: tag-purple}
 
 
-The data that you store in {{site.data.keyword.databases-for}} is encrypted by default by using randomly generated keys. To control the encryption keys, you can Bring Your Own Key (BYOK) through [{{site.data.keyword.keymanagementservicelong_notm}}](/docs/key-protect?topic=key-protect-integrate-services) and use one of your own keys to encrypt your databases and backups.
+Use your own encryption keys from {{site.data.keyword.keymanagementserviceshort}} to encrypt Gen 2 database instances and their backups.
+{: shortdesc}
 
-To get started, provision [{{site.data.keyword.keymanagementserviceshort}}](https://cloud.ibm.com/catalog/services/key-protect) on your {{site.data.keyword.cloud_notm}} account.
+The data that you store in {{site.data.keyword.databases-for}} is encrypted by default by using randomly generated keys. To control the encryption keys, you can Bring Your Own Key (BYOK) through [{{site.data.keyword.keymanagementservicelong_notm}}](/docs/key-protect?topic=key-protect-integrate-services) and use one of your own keys to encrypt your databases and backups.
+To get started, provision [{{site.data.keyword.keymanagementserviceshort}}](https://cloud.ibm.com/catalog/services/key-protect){: external} on your {{site.data.keyword.cloud_notm}} account.
 
 ## Creating or adding a key in {{site.data.keyword.keymanagementserviceshort}}
 {: #key-create}
@@ -48,7 +50,7 @@ Authorize {{site.data.keyword.keymanagementserviceshort}} for use with {{site.da
 If the service authorization is not present before provisioning your deployment with a key, the provision fails.
 
 If you want to set up a more restrictive authorization policy, configure your policy for an explicit root key CRN or for a specific {{site.data.keyword.keymanagementserviceshort}} instance.
-{: .important}
+{: important}
 
 
 ## Granting service authorization in the CLI
@@ -65,7 +67,7 @@ ibmcloud iam authorization-policy-create SERVICE_NAME kms "Reader,AuthorizationD
 If the service authorization is not present before provisioning your deployment with a key, the provision fails.
 
 If you want to set up a more restrictive authorization policy, configure your policy for an explicit root key CRN or for a specific {{site.data.keyword.keymanagementserviceshort}} instance. 
-{: .important}
+{: important}
 
 
 
@@ -75,7 +77,7 @@ If you want to set up a more restrictive authorization policy, configure your po
 
 1. Create an authorization policy to allow the {{site.data.keyword.databases-for}} service to access the {{site.data.keyword.keymanagementserviceshort}} service instance via the IAM REST API.
 
-For a full API reference, see  the [IAM Policy Management API](https://cloud.ibm.com/apidocs/iam-policy-management#create-policy).
+For a full API reference, see  the [IAM Policy Management API](https://cloud.ibm.com/apidocs/iam-policy-management#create-policy){: external}.
 {: note}
 
 ```bash
@@ -126,7 +128,7 @@ curl -X POST 'https://iam.cloud.ibm.com/v1/policies' -H "Authorization: Bearer $
 If the service authorization is not present before provisioning your deployment with a key, the provision fails.
 
 If you want to set up a more restrictive authorization policy, configure your policy for an explicit root key CRN or for a specific {{site.data.keyword.keymanagementserviceshort}} instance. 
-{: .important}
+{: important}
 
 ## Using the {{site.data.keyword.keymanagementserviceshort}} key
 {: #key-using}
@@ -151,7 +153,7 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME PLAN_NAME R
 {: codeblock}
 
 The {{site.data.keyword.keymanagementserviceshort}} key needs to be identified by its full CRN, not just its ID. A {{site.data.keyword.keymanagementserviceshort}} CRN is in the format `crn:v1:<...>:key:<id>`.
-{: .tip}
+{: tip}
 
 ## Using the {{site.data.keyword.keymanagementserviceshort}} key in the API at provision
 {: #key-using-api}
@@ -176,7 +178,7 @@ In the API, use the `dataservices.encryption.disk` parameter in the body of the 
 {: codeblock}
 
 The {{site.data.keyword.keymanagementserviceshort}} key needs to be identified by its full CRN, not just its ID. A {{site.data.keyword.keymanagementserviceshort}} CRN is in the format `crn:v1:<...>:key:<id>`.
-{: .tip}
+{: tip}
 
 
 ## Key rotation
@@ -195,7 +197,7 @@ If you delete a deployment that is protected with a {{site.data.keyword.keymanag
 {: #crypto-shredding}
 
 Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.
-{: .important}
+{: important}
 
 {{site.data.keyword.keymanagementserviceshort}} allows you to [initiate a force delete](/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by {{site.data.keyword.cloud}} services, including your Gen 2 {{site.data.keyword.databases-for}} deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them. Key deletion is [sent to the {{site.data.keyword.atracker_short}}](/docs/key-protect?topic=key-protect-at-events) as `kms.secrets.delete`.
 
@@ -205,7 +207,7 @@ Cryptoshredding is a destructive action. When the key is deleted, your data is u
 If you use {{site.data.keyword.keymanagementserviceshort}}, when you provision a database you can also designate a key to encrypt the {{site.data.keyword.block_storage_is_full}} disk that holds your deployment's backups.
 
 The backup inherits the same encryption key as the database. A different encryption key cannot be provided while creating the backup from the database.
-{: .note}
+{: note}
 
 ### Granting the delegation authorization
 {: #grant-auth}
@@ -263,7 +265,7 @@ For approved {{site.data.keyword.databases-for}} Gen 2 deployments, you can use 
      {: pre}
 
 Deployment backups automatically inherit the same {{site.data.keyword.hscrypto}} key through storage delegation. For independent cross-region backup copies (CRC), a separate destination key CRN can optionally be specified in the backup copy's `dataservices.encryption.disk` payload.
-{: .note}
+{: note}
 
 ## Common pitfalls
 {: #common-pitfalls}
@@ -275,4 +277,4 @@ If you want to shred the data associated with your instance, you can delete the 
 If you do require that the same key to be used for multiple deployments and/or backups, removing keys and authorizations can have the following side effects. If you delete the {{site.data.keyword.block_storage_is_short}} volume authorization (as seen in Table 2), not only the deployment that is shown as the creator is affected, but any deployments that also use the same key are affected as well. Those deployments will encounter failures until you open a support ticket and request the policy to be re-created.
 
 Use caution if you reuse keys.
-{: .important}
+{: important}

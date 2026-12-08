@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 keywords: postgresql, databases, gen 2, postgresql connection strings, postgresql connection ibm application
 
@@ -18,14 +18,16 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
-Gen 2 {{site.data.keyword.databases-for}} enable a secure by default approach using private connections enabled by Virtual Private Endpoints (VPE).
+Connect to Gen 2 database instances over private networks by using Virtual Private Endpoints (VPEs) in your VPC.
+{: shortdesc}
 
+Gen 2 {{site.data.keyword.databases-for}} enable a secure by default approach using private connections enabled by Virtual Private Endpoints (VPE).
 {{site.data.keyword.cloud}} uses private endpoints that restrict access to your internal network, protecting your data and applications from unwanted access and security vulnerabilities.
 
 Private endpoints also provide greater control over network traffic to your databases for better visibility and enable you to demonstrate adherence to compliance and regulatory requirements. 
 
-This document covers all of the Gen 2 {{site.data.keyword.databases-for}}: {{site.data.keyword.databases-for-postgresql}} and {{site.data.keyword.databases-for-mongodb}}. Setting up Virtual Private Endpoints will incur costs and network transfer charges apply to {{site.data.keyword.cloud_notm}} VPC services using private endpoints. Charges are based on the volume of data transferred and follow a tiered pricing model. Use the [Cost estimator](https://cloud.ibm.com/estimator) to calculate an estimate based on your projected usage.
-{: .note}
+This document covers all of the Gen 2 {{site.data.keyword.databases-for}}: {{site.data.keyword.databases-for-postgresql}} and {{site.data.keyword.databases-for-mongodb}}. Setting up Virtual Private Endpoints will incur costs and network transfer charges apply to {{site.data.keyword.cloud_notm}} VPC services using private endpoints. Charges are based on the volume of data transferred and follow a tiered pricing model. Use the [Cost estimator](https://cloud.ibm.com/estimator){: external} to calculate an estimate based on your projected usage.
+{: note}
 
 ## Options to connect to your VPC instance via private endpoints
 {: #methods-privateendpoints}
@@ -209,27 +211,27 @@ mongosh \
 Use a VPC/VPN gateway for secure and private on-premises access to cloud resources.
 
 ### Step 1: Create a VPC
-{: #howto-privateendpoints-vpn1}
+{: #howto-privateendpoints-site2site1}
 
 Use {{site.data.keyword.cloud_notm}} instructions to [create a Virtual Private Cloud (VPC)](/infrastructure/network/vpcs).
 Ensure the VPC is in the same region as your database deployment.
 
 ### Step 2: Create a VPE
-{: #howto-privateendpoints-vpn2}
+{: #howto-privateendpoints-site2site2}
 
 1. In the {{site.data.keyword.cloud_notm}} console, click the menu icon and select -> VPC Infrastructure -> Network -> Virtual private endpoint gateways. Create a VPE for your {{site.data.keyword.databases-for}} instances with [these instructions](/docs/vpc?topic=vpc-about-vpe).
 1. Bind the VPE to your VPC and subnet.
 
 ### Step 3: Update VPC security groups
-{: #howto-privateendpoints-vpn3}
+{: #howto-privateendpoints-site2site3}
 
 Update security groups with rules to allow traffic between the VPN and Gateway and VPE.
 
 ### Step 4: Build your connection by creating a VPN
-{: #howto-privateendpoints-vpn4}
+{: #howto-privateendpoints-site2site4}
 
 1. Create a VPN Gateway in the VPC.
-2. Use [strongSwan](https://www.strongswan.org/), a popular VPN Gatewayto simulate an on-premise VPN Gateway.
+2. Use [strongSwan](https://www.strongswan.org/){: external}, a popular VPN Gatewayto simulate an on-premise VPN Gateway.
 3. Configure DNS resolution to route queries through {{site.data.keyword.cloud_notm}} DNS resolver.
 
 ### Step 5: Log in to the network
@@ -238,7 +240,7 @@ Update security groups with rules to allow traffic between the VPN and Gateway a
 Log in to the network by connecting through the VPN. When the service-to-service VPN is active, the secure connection path works automatically, allowing access to the on-premise VSI and cloud bastion host.
 
 ### Step 6: Connect to your database with private endpoints
-{: #howto-privateendpoints-vpn7}
+{: #howto-privateendpoints-site2site6}
 
 Connect to your database from an on-premise location by installing and verifying the required client. The clients for each database are shown in the following table:
 

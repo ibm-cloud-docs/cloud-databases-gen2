@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 keywords: cloud databases, migrating, disk size, memory size, CPU size, resources, cli, postgresql administrator, cloud database cli
 
@@ -18,8 +18,10 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
-To interact with {{site.data.keyword.databases-for}} on Gen 2 via the CLI you must utilize the IBM Cloud Resource Controller's CLI. For more info please see [General {{site.data.keyword.cloud}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
+Use the {{site.data.keyword.cloud_notm}} Resource Controller CLI to create, update, and manage Gen 2 database instances.
+{: shortdesc}
 
+To interact with {{site.data.keyword.databases-for}} on Gen 2 via the CLI you must utilize the IBM Cloud Resource Controller's CLI. For more info please see [General {{site.data.keyword.cloud}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
 The {{site.data.keyword.databases-for}} plugin supports only Gen 1 instances. For Gen 2 instances, use the Resource Controller CLI as documented in this topic.
 {: note}
 
@@ -31,7 +33,7 @@ You can create an instance by using the following command:
 ```sh
 ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP
 ```
-{: .pre}
+{: pre}
 
 Example of full command for {{site.data.keyword.databases-for-postgresql}}:
 
@@ -53,7 +55,7 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 Example of full command for {{site.data.keyword.databases-for-mongodb}}:
 
@@ -74,7 +76,7 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 Full command for {{site.data.keyword.messagehub}}:
 
@@ -94,7 +96,7 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 ## Getting information about your instance
 {: #ibmcloud-cdb-getting-info}
@@ -104,7 +106,7 @@ You can get instance information using the following command:
 ```sh
 ibmcloud resource service-instance INSTANCE_NAME -o JSON
 ```
-{: .pre}
+{: pre}
 
 ## Update your instance
 {: #ibmcloud-cdb-update-instance}
@@ -114,7 +116,7 @@ To update your instance (this includes operations, such as scaling and modifying
 ```sh
 ibmcloud resource service-instance-update INSTANCE_NAME -p '{"FIELDS_TO_UPDATE"}'
 ```
-{: .pre}
+{: pre}
 
 Example of full updates for {{site.data.keyword.databases-for-postgresql}}:
 
@@ -129,7 +131,7 @@ ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 Example of full updates for {{site.data.keyword.databases-for-mongodb}}:
 
@@ -143,7 +145,7 @@ ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 Example of full updates for {{site.data.keyword.messagehub}}:
 
@@ -157,7 +159,7 @@ ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 ## Restore an {{site.data.keyword.databases-for-postgresql}} or {{site.data.keyword.databases-for-mongodb}} instance
 {: #ibmcloud-cdb-restore-instance}
@@ -169,7 +171,7 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
    }
 }'
 ```
-{: .pre}
+{: pre}
 
 ## Create and list backups
 {: #ibmcloud-cdb-create-backups}
@@ -184,14 +186,14 @@ To create a user:
 ```sh
 ibmcloud resource service-key-create NAME [ROLE_NAME] ( --instance-id SERVICE_INSTANCE_ID | --instance-name SERVICE_INSTANCE_NAME) [--service-id SERVICE_ID]
 ```
-{: .pre}
+{: pre}
 
 To delete a user:
 
 ```sh
 ibmcloud resource service-key-delete ( NAME | ID ) [-g RESOURCE_GROUP]
 ```
-{: .pre}
+{: pre}
 
 Updating a user is not possible for Gen 2 instances.
 {: note}

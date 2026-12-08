@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -17,6 +17,9 @@ keywords: resource config, resource configuration
 {: support}
 
 [Gen 2]{: tag-purple}
+
+Find out how to retrieve the resource configuration of a Gen 2 instance through the UI or the CLI.
+{: shortdesc}
 
 ## How do I retrieve the resource configuration for a {{site.data.keyword.databases-for}} instance?
 {: #faq-resource-config-retrieve}

@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 keywords: guidance, recommendations, best practices, initial steps, setup
 
@@ -17,10 +17,13 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
+Use a checklist to prepare your Gen 2 database instance for production, from data modeling and encryption keys to notifications.
+{: shortdesc}
+
 ## Prework
 {: #before-starting}
 
-- [ ] To ensure cloud-native alignment, complete your data modeling and architectural reviews. For help with data modeling and architecture, contact the [IBM Garage](https://www.ibm.com/garage){: .external}.
+- [ ] To ensure cloud-native alignment, complete your data modeling and architectural reviews. For help with data modeling and architecture, contact the [IBM Garage](https://www.ibm.com/garage){: external}.
 - [ ] Determine the best method for your initial setup, including [Terraform, API, CLI, or UI methods](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-gen2-offerings).
 - [ ] Determine the [compute profile](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui), selecting from available isolated configurations that define performance characteristics and resource allocation.
 - [ ] To manage your database's encryption key for data-at-rest, you must [Bring your own encryption key (BYOK)](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect) when creating your database. This setup cannot be changed after your instance is provisioned.
@@ -44,10 +47,10 @@ subcollection: cloud-databases-gen2
 
 - [ ] Make sure that your application uses TLS for connecting to the database. Insecure connections to {{site.data.keyword.databases-for}} are not supported.
 - [ ] Thoroughly load test, and then load test again.
-- [ ] Validate the application's reconnect logic. For some applications retry is not enough and you must reconnect. Review the article, ["Unresponsive Redis Service"](https://developer.ibm.com/articles/error-detection-and-handling-with-redis/) for an example of implementation on {{site.data.keyword.databases-for-redis_full}}.
+- [ ] Validate the application's reconnect logic. For some applications retry is not enough and you must reconnect. Review the article, ["Unresponsive Redis Service"](https://developer.ibm.com/articles/error-detection-and-handling-with-redis/){: external} for an example of implementation on {{site.data.keyword.databases-for-redis_full}}.
 - [ ] Set up development and testing environments as separate instances, then work through this checklist again.
 - [ ] Complete [Disaster recovery](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-ha-dr) testing. Test restoring your application to a different IBM Cloud region. Ensure you are able to connect to a "restored" database with new connection details.
     * Understand your Recovery Point Objective (RPO) and Recovery Time Objective (RTO) requirements and ensure that you can meet them with your database's configuration.
 
 To resolve a database's UUID, use the command `ibmcloud resource search UUID`. Other useful CLI commands are: `ibmcloud cdb about` and `ibmcloud cdb cxn`. For more information, see the [CLI plug-in reference documentation](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
-{: .tip}
+{: tip}

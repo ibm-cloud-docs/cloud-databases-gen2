@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-05-25"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -20,8 +20,10 @@ keywords: DR for cloud-databases, high availability for cloud-databases, disaste
 [Gen 2]{: tag-purple}
 
 
-[Disaster recovery](#x2113280){: term} involves a set of policies, tools, and procedures for returning a system, an application, or an entire data center to full operation after a catastrophic interruption. It includes procedures for copying and storing an installed system's essential data in a secure location, and for recovering that data to restore normalcy of operation.
+Learn how Gen 2 database instances support business continuity and disaster recovery through replication, backups, and restoration.
 {: shortdesc}
+
+[Disaster recovery](#x2113280){: term} involves a set of policies, tools, and procedures for returning a system, an application, or an entire data center to full operation after a catastrophic interruption. It includes procedures for copying and storing an installed system's essential data in a secure location, and for recovering that data to restore normalcy of operation.
 
 ## Responsibilities
 {: #bc-dr-responsibilities}

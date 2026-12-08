@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-07-01"
+lastupdated: "2026-12-08"
 
 keywords: postgresql gen 2, mongodb gen 2, provision service, choose service
 
@@ -18,8 +18,10 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
-{{site.data.keyword.databases-for}} are managed databases, and a messaging queue, that are hosted in {{site.data.keyword.cloud_notm}} and integrated with other {{site.data.keyword.cloud_notm}} services. Gen 2 {{site.data.keyword.databases-for}} support the same data technologies as Gen 1 instances with a richer feature set, enhanced security and networking, and is more suitable for cloud-native workloads. For more information, see [Overview of Gen 1 and Gen 2](/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2&interface=ui). 
+Choose a Gen 2 managed database or messaging service that is hosted in {{site.data.keyword.cloud_notm}}, and learn how to provision it.
 {: shortdesc}
+
+{{site.data.keyword.databases-for}} are managed databases, and a messaging queue, that are hosted in {{site.data.keyword.cloud_notm}} and integrated with other {{site.data.keyword.cloud_notm}} services. Gen 2 {{site.data.keyword.databases-for}} support the same data technologies as Gen 1 instances with a richer feature set, enhanced security and networking, and is more suitable for cloud-native workloads. For more information, see [Overview of Gen 1 and Gen 2](/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2&interface=ui). 
 
 - **{{site.data.keyword.databases-for-postgresql}}** is a powerful, open source object-relational database that is highly customizable. For more information, see [{{site.data.keyword.databases-for-postgresql}}](/docs/databases-for-postgresql-gen2){: external}.
 - **{{site.data.keyword.databases-for-mongodb}} Standard** is a JSON document store with a rich query and aggregation framework. For more information, see [{{site.data.keyword.databases-for-mongodb}}](/docs/databases-for-mongodb-gen2){: external}.

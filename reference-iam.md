@@ -2,7 +2,9 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-07-28"
+lastupdated: "2026-12-08"
+
+keywords: iam, access management, roles, actions, cloud databases
 
 subcollection: cloud-databases-gen2
 
@@ -16,9 +18,12 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
+Control user access to Gen 2 database instances by using {{site.data.keyword.iamlong_notm}} (IAM) roles and the actions that each role allows.
+{: shortdesc}
+
 Management access to {{site.data.keyword.databases-for}} service instances for users in your account is controlled by [{{site.data.keyword.iamlong}}(IAM)](/docs/iam?topic=iam-access-getstarted).
 This document covers the integration of {{site.data.keyword.iamshort}} with {{site.data.keyword.databases-for}}: {{site.data.keyword.databases-for-postgresql}} and {{site.data.keyword.databases-for-mongodb}}.
-{: .note}
+{: note}
 
 IAM is only integrated with high-level service access, which governs privileges and operations to perform management functions. It does not govern database-level users and privileges. Database access is governed by the standard access controls provided by the database. IAM does not control database users.
 
@@ -52,7 +57,7 @@ Access to certain API endpoints and requests is governed by role. The following 
 
 The allowed actions for the Viewer role.
 
-```sh
+```text
 GET /v5/ibm/deployables
 Read Deployables
 ---
@@ -98,13 +103,14 @@ Create deployment user connections
 GET /v5/ibm/deployments/:deployment_id/allowlists/ip_addresses
 Read Allowlisted IP Addresses
 ```
+{: screen}
 
 ### Operator and Editor
 {: #operator}
 
 The Operator and Editor roles are functionally the same for {{site.data.keyword.databases-for}}. This list contains allowed actions for the Operator and the Editor roles.
 
-```sh
+```text
 GET /v5/ibm/deployables
 Read Deployables
 ---
@@ -183,13 +189,14 @@ Bulk allowlist IP addresses
 POST /v5/ibm/deployments/:deployment_id/elasticsearch/file_syncs
 Create elasticsearch file sync
 ```
+{: screen}
 
 ### Administrator
 {: #admin}
 
 The allowed actions for the Administrator role.
 
-```sh
+```text
 GET /v5/ibm/deployables
 Read Deployables
 ---
@@ -271,6 +278,7 @@ Bulk allowlist IP addresses
 POST /v5/ibm/deployments/:deployment_id/elasticsearch/file_syncs
 Create elasticsearch file sync
 ```
+{: screen}
 
 ## Independent backups IAM permissions
 {: #independent-backups-iam}

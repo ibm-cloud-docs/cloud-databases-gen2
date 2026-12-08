@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-08"
 
 subcollection: cloud-databases-gen2
 
@@ -18,8 +18,10 @@ keywords: deprovision cloud databases, databases with terraform, deprovisioning 
 [Gen 2]{: tag-purple}
 
 
-When an {{site.data.keyword.cloud}} Databases deployment is deleted, it is put in a soft-deleted state for 3 days after which it is removed. Soft-deleted deployments can be recovered by following the steps below.
+Delete a Gen 2 database deployment, and recover or permanently remove it during the 3-day soft-delete period.
+{: shortdesc}
 
+When an {{site.data.keyword.cloud}} Databases deployment is deleted, it is put in a soft-deleted state for 3 days after which it is removed. Soft-deleted deployments can be recovered by following the steps below.
 After the 3-day soft-deletion period has ended, or if a hard deletion is issued, deployments are no longer recoverable.
 {: note}
 
@@ -27,7 +29,7 @@ After the 3-day soft-deletion period has ended, or if a hard deletion is issued,
 {: #delete-deployment-ui}
 {: ui}
 
-To delete your deployment from the Resource list section dashboard of the {{site.data.keyword.cloud}} dashboard, select your deployment. Then, in the overflow menu ![Stacked three dots icon](images/stacked-three-dots.png) click **Delete service** from the drop-down list.
+To delete your deployment from the Resource list section dashboard of the {{site.data.keyword.cloud}} dashboard, select your deployment. Then, in the overflow menu ![Stacked three dots icon](images/stacked-three-dots.png "Overflow menu") click **Delete service** from the drop-down list.
 
 ## Restoring a soft-deleted instance using the UI
 {: #restore-deployment-ui}
@@ -44,12 +46,12 @@ By using the CLI, you can delete your existing {{site.data.keyword.cloud}} Datab
 ```sh
 ibmcloud resource service-instance-delete INSTANCE_NAME_OR_CRN
 ```
-{: .pre}
+{: pre}
 
 You can further hard-delete an instance by using `ibmcloud resource reclamations` to list soft-deleted instances, followed by `ibmcloud resource reclamation-delete RECLAMATION_ID` to hard-delete it.
 
 Instances hard-deleted by `ibmcloud resource reclamation-delete` are unrecoverable and cannot be restored.
-{: .important}
+{: important}
 
 ## Restoring a soft-deleted instance using the CLI
 {: #restore-deployment-cli}
@@ -60,17 +62,17 @@ You can use the following command to list the soft-deleted instances that are av
 ```sh
 ibmcloud resource reclamations
 ```
-{: .pre}
+{: pre}
 
 Then, use the following command to recover them:
 
 ```sh
 ibmcloud resource reclamation-restore RECLAMATION_ID
 ```
-{: .pre}
+{: pre}
 
 Restoring an {{site.data.keyword.cloud}} Databases deployment from a soft-deleted state may take several hours.
-{: .note}
+{: note}
 
 ## Cryptoshredding keys
 {: #cryptoshred}
@@ -78,7 +80,7 @@ Restoring an {{site.data.keyword.cloud}} Databases deployment from a soft-delete
 {{site.data.keyword.keymanagementserviceshort}} provides cryptoshredding, which is [deletion](/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by {{site.data.keyword.cloud}} services, including your {{site.data.keyword.databases-for}} deployments.
 
 Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.
-{: .important}
+{: important}
 
 ## Backups removal
 {: #backup-remove}

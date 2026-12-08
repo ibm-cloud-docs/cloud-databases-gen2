@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-12-08"
 
 keywords: logging
 
@@ -18,8 +18,10 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
-{{site.data.keyword.cloud}} services, such as {{site.data.keyword.databases-for}}, generate platform logs that you can use to investigate abnormal activity and critical actions in your account, and troubleshoot problems.
+View the platform logs that Gen 2 database instances generate to investigate abnormal activity and troubleshoot problems.
 {: shortdesc}
+
+{{site.data.keyword.cloud}} services, such as {{site.data.keyword.databases-for}}, generate platform logs that you can use to investigate abnormal activity and critical actions in your account, and troubleshoot problems.
 
 You can use **{{site.data.keyword.logs_routing_full}}**, a platform service, to route platform logs in your account to a destination of your choice by configuring a tenant that defines where platform logs are sent. For more information, see [About logs routing](/docs/logs-router?topic=logs-router-about).
 
@@ -99,7 +101,7 @@ Create {{site.data.keyword.logs_full_notm}} and configure routing by setting the
 
 
 
-{{site.data.keyword.databases-for}} logs can be viewed in on the {{site.data.keyword.logs_full_notm}} instance created. Go to the [Logging instance page](https://cloud.ibm.com/observability/logging){:external} and click on _Dashboard._
+{{site.data.keyword.databases-for}} logs can be viewed in on the {{site.data.keyword.logs_full_notm}} instance created. Go to the [Logging instance page](https://cloud.ibm.com/observability/logging){: external} and click on _Dashboard._
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the {{site.data.keyword.databases-for}} page
 {: #log-launch-integrated}

@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2025, 2026
-lastupdated: "2023-05-11"
+lastupdated: "2026-12-08"
 
 keywords: security and compliance for cloud databases, security for cloud databases, compliance for cloud databases, enterprisedb, redis, etcd, elasticsearch, postresgql, datastax, mongodb, rabbitmq, mysql
 
@@ -14,8 +14,10 @@ subcollection: cloud-databases-gen2
 # Managing security and compliance with {{site.data.keyword.databases-for}}
 {: #manage-security-compliance}
 
-{{site.data.keyword.databases-for}} is integrated with the {{site.data.keyword.compliance_short}} to help you manage security and compliance for your organization.
+Use the {{site.data.keyword.compliance_short}} to manage security and compliance for your Gen 2 database instances.
 {: shortdesc}
+
+{{site.data.keyword.databases-for}} is integrated with the {{site.data.keyword.compliance_short}} to help you manage security and compliance for your organization.
 
 With the {{site.data.keyword.compliance_short}}, you can monitor for controls and goals that pertain to {{site.data.keyword.databases-for}}.
 
