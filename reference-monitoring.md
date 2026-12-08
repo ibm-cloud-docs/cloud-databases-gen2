@@ -20,11 +20,11 @@ subcollection: cloud-databases-gen 2
 Monitor the health and resource usage of Gen 2 database instances by enabling Platform Metrics and viewing the available metrics.
 {: shortdesc}
 
-Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flows to. For more information, see [IBM Cloud Metrics Routing](https://cloud.ibm.com/docs/metrics-router){: external}.
+Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flow to. For more information, see [IBM Cloud Metrics Routing](https://cloud.ibm.com/docs/metrics-router){: external}.
 You can then access your monitoring dashboard for each region from the {{site.data.keyword.monitoringfull_notm}} area in the [Cloud console](https://cloud.ibm.com/){: external} (under Observability).
 
-{{site.data.keyword.monitoringfull_notm}} is available for instances in every region. Instances in Multi-zone Regions (MZRs) - `eu-gb`, `eu-de`, `us-east`, `us-south`, `jp-tok`, `au-syd` - have their metrics in the same region.
-If you have instances that are in a Single-zone Region (SZR) (e.g. `che01`) then your logs are forwarded to an {{site.data.keyword.monitoringfull_notm}} instance in another region. You need to provision monitoring instances in the region where your metrics are forwarded to. Metrics for instances in `che01` go to `jp-tok`.
+{{site.data.keyword.monitoringfull_notm}} is available for instances in every region. Instances in multizone regions (MZRs) - `eu-gb`, `eu-de`, `us-east`, `us-south`, `jp-tok`, `au-syd` - have their metrics in the same region.
+If you have instances in a single-zone region (SZR), such as `che01`, your metrics are forwarded to an {{site.data.keyword.monitoringfull_notm}} instance in another region. You need to provision monitoring instances in the region where your metrics are forwarded to. Metrics for instances in `che01` go to `jp-tok`.
 {: note}
 
 Use {{site.data.keyword.mon_full_notm}} dashboards to monitor your environments and applications. {{site.data.keyword.mon_full_notm}} dashboards are designed around time. Select your dashboard based on specific data gathered over a set time range.
@@ -33,18 +33,18 @@ Use {{site.data.keyword.mon_full_notm}} dashboards to monitor your environments 
 ## Common metrics
 {: #sysdig-monitor-dashboards-common-metrics}
 
-Here is a detailed description about two of the common metrics across all {{site.data.keyword.databases-for}} offerings.
+The following sections describe the metrics that are common to all {{site.data.keyword.databases-for}} offerings.
 
 ### CPU cores used per member
 {: #sysdig-monitor-dashboards-cpu-cores-used-per-member}
 
-The usage that is presented in this dashboard is the number of CPU cores used per member, which is measured in core seconds. This metric is available for all hosting models; you can monitor this metric for both, databases that are hosted either as a single-tenant on underlying hardware and databases running on multi-tenant hosts.
-We recommend that you use this metric to track historical CPU allocation over time, which can help you to decide how many CPU cores to allocate for your database to match desired performance.
+The usage that is presented in this dashboard is the number of CPU cores used per member, which is measured in core seconds. This metric is available for all hosting models; you can monitor this metric for databases that are hosted as a single tenant on underlying hardware and for databases that run on multi-tenant hosts.
+Use this metric to track historical CPU allocation over time, which helps you decide how many CPU cores to allocate to your database to match your performance goals.
 
 ### CPU used per member (data only available with dedicated cores)
 {: #sysdig-monitor-dashboards-cpu-used-per-member-dedicated}
 
-The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 core's worth of CPU seconds out of your available 8 cores.
+The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 cores' worth of CPU seconds out of your available 8 cores.
 
 The title of this metric specifies "data only available with dedicated cores," which is an anachronism. This panel now displays information about instances using the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model; however, it will not display information about any instances on the legacy hosting model once referred to as "dedicated cores." The hosting model transition deprecated dedicated cores, so no instances use the legacy hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#cpu-used-per-member-all-instance-types).
 {: note}
@@ -52,12 +52,12 @@ The title of this metric specifies "data only available with dedicated cores," w
 ### CPU used per member (all instance types)
 {: #sysdig-monitor-dashboards-cpu-used-per-member-all}
 
-The metrics in this panel cover instances of both the [Isolated Compute and Shared Compute hosting models](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui). The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 core's worth of CPU seconds out of your available 8 cores.
+The metrics in this panel cover instances of both the [Isolated Compute and Shared Compute hosting models](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui). The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 cores' worth of CPU seconds out of your available 8 cores.
 
 ## Metrics available by service plan
 {: #metrics-by-plan}
 
-In addition to the above metrics, each database service has its own set of metrics that can be monitored.
+In addition to the common metrics, each database service has its own set of metrics that can be monitored.
 
 ## MongoDB metrics
 {: #metrics-by-plan-mongodb}
@@ -146,7 +146,7 @@ Disk read latency mean
 | `Frequency` | `60ms` |
 | `Value Type`  | `count` |
 | `Segment By` | `Service instance, Service instance name` |
-{: caption=" Disk read latency mean metric metadata" caption-side="top"}
+{: caption="Disk read latency mean metric metadata" caption-side="top"}
 
 #### MongoDB Disk write latency mean
 {: #ibm_databases_for_mongodb_disk_write_latency_mean}
@@ -435,7 +435,7 @@ How much memory is used as a percentage of total memory available
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="Used memory for an instance metric metadata" caption-side="top"}
 
-## PostgreSQL Metrics
+## PostgreSQL metrics
 {: #metrics-by-plan-postgresql}
 
 | Metric Name |
@@ -480,9 +480,9 @@ How much memory is used as a percentage of total memory available
 | [PostgreSQL Buffers checkpoint rate](#ibm_databases_for_postgresql_buffers_checkpoint_rate) |
 | [PostgreSQL Deadlocks count](#ibm_databases_for_postgresql_deadlocks_count) |
 | [PostgreSQL Deadlocks rate](#ibm_databases_for_postgresql_deadlocks_rate) |
-{: caption="Metrics Available by Plan Names" caption-side="top"}
+{: caption="Metrics available by plan names" caption-side="top"}
 
-### PostgreSQL Metric Descriptions
+### PostgreSQL metric descriptions
 {: #metrics-by-plan-postgres-desc}
 
 #### PostgreSQL Blocks hit rate
@@ -698,7 +698,7 @@ The rate of Out-of-memory (OOM) events detected for database member containers o
 ##### Usage example 1: basic OOM detection
 {: #ibm_databases_for_postgresql_out_of_memory_rate_ex1}
 
-Alert when OOM events occured in the last 5 minutes:
+Alert when out-of-memory (OOM) events occurred in the last 5 minutes:
 ```promql
 avg_over_time(ibm_databases_for_postgresql_out_of_memory_rate[5m]) > 0
 ```
@@ -1048,7 +1048,7 @@ How much WAL log file uses, in bytes
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="WAL logs used bytes metric metadata" caption-side="top"}
 
-## MySQL Metrics
+## MySQL metrics
 {: #metrics-by-plan-mysql}
 
 | Metric Name |
@@ -1084,7 +1084,7 @@ How much WAL log file uses, in bytes
 
 
 
-### MySQL Metrics Descriptions
+### MySQL metric descriptions
 {: #metrics-by-plan-mysql-desc}
 
 #### MySQLCache hit ratio
@@ -1140,8 +1140,8 @@ Represents the maximum permitted number of simultaneous client connections.
 | `Metric Name` | `ibm_databases_for_mysql_max_connections`|
 | `Metric Type` | `gauge` |
 | `Value Type`  | `count` |
- `Segment By` | `Service instance, Service instance name` |
-{: caption="The maximum permitted number of simultaneous client connections. metric metadata" caption-side="top"}
+| `Segment By` | `Service instance, Service instance name` |
+{: caption="Maximum permitted number of simultaneous client connections metric metadata" caption-side="top"}
 
 #### MySQL Percent of threads connected
 {: #ibm_databases_for_mysql_threads_connected_usage}
@@ -1429,7 +1429,7 @@ How much disk space is used as a percentage of total disk available
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="Used disk space for an instance metric metadata" caption-side="top"}
 
-## Elasticsearch Metrics
+## Elasticsearch metrics
 {: #metrics-by-plan-elasticsearch}
 
 | Metric Name |
@@ -1452,9 +1452,9 @@ How much disk space is used as a percentage of total disk available
 | [Elasticsearch Used disk space for an instance](#ibm_databases_for_elasticsearch_disk_used_percent) |
 | [Elasticsearch Used memory for an instance](#ibm_databases_for_elasticsearch_memory_used_bytes) |
 | [Elasticsearch Used memory for an instance](#ibm_databases_for_elasticsearch_memory_used_percent) |
-{: caption="Metrics Available by Plan Names" caption-side="top"}
+{: caption="Metrics available by plan names" caption-side="top"}
 
-### Elasticsearch Metrics Descriptions
+### Elasticsearch metric descriptions
 {: #metrics-by-plan-elasticsearch-desc}
 
 #### Elasticsearch Cluster status
@@ -1942,7 +1942,7 @@ Number of commands processed per second. Note: Operations per second is averaged
 | `Metric Type` | `gauge` |
 | `Value Type`  | `count` |
 | `Segment By` | `Service instance, Service instance name` |comm
-{: caption="Commands proceesed by Redis per second" caption-side="top"}
+{: caption="Commands processed by Redis per second" caption-side="top"}
 
 #### Redis total commands processed
 {: #ibm_databases_for_redis_total_commands_processed}
@@ -2113,7 +2113,7 @@ Shows the rate of read and write operations processed by Redis each second, refl
 | `Segment By` | `Service instance` |
 {: caption="Operations per second" caption-side="top"}
 
-## Messages for RabbitMQ Metrics
+## Messages for RabbitMQ metrics
 {: #metrics-by-plan-rabbitmq}
 
 | Metric Name |
@@ -2130,9 +2130,9 @@ Shows the rate of read and write operations processed by Redis each second, refl
 | [Messages for RabbitMQ Used disk space for an instance](#ibm_messages_for_rabbitmq_disk_used_percent) |
 | [Messages for RabbitMQ Used memory for an instance](#ibm_messages_for_rabbitmq_memory_used_bytes) |
 | [Messages for RabbitMQ Used memory for an instance](#ibm_messages_for_rabbitmq_memory_used_percent) |
-{: caption="Metrics Available by Plan Names" caption-side="top"}
+{: caption="Metrics available by plan names" caption-side="top"}
 
-### Messages for RabbitMQ Metrics Descriptions
+### Messages for RabbitMQ metric descriptions
 {: #metrics-by-plan-rabbitmq-desc}
 
 #### Messages for RabbitMQ IO utilization in percent 15-minute average
