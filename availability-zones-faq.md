@@ -26,7 +26,7 @@ You can create a {{site.data.keyword.databases-for}} instance on {{site.data.key
 
 - Provisioning [{{site.data.keyword.databases-for-postgresql}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning){: external}
 - Provisioning [{{site.data.keyword.databases-for-mongodb}}](/docs/databases-for-mongodb-gen2?topic=databases-for-mongodb-gen2-provisioning){: external}
-- Provisioning [{{site.data.keyword.databases-for-redis}} ](/docs/databases-for-redis-gen2?topic=databases-for-redis-gen2-provisioning){: external}
+- Provisioning [{{site.data.keyword.databases-for-redis}}](/docs/databases-for-redis-gen2?topic=databases-for-redis-gen2-provisioning){: external}
 - Provisioning [{{site.data.keyword.databases-for-elasticsearch}} Standard and Enterprise](/docs/databases-for-elasticsearch-gen2?topic=databases-for-elasticsearch-gen2-provisioning){: external}
 - Provisioning [{{site.data.keyword.databases-for-mysql}}](/docs/databases-for-mysql-gen2?topic=databases-for-mysql-gen2-provisioning){: external}
 - Provisioning [{{site.data.keyword.messages-for-rabbitmq}}](/docs/messages-for-rabbitmq-gen2?topic=messages-for-rabbitmq-gen2-provisioning){: external}

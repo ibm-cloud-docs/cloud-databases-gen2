@@ -41,8 +41,6 @@ The API uses standard `HTTP` response codes to indicate whether a method complet
 
 You can monitor API activity within your account by using the [{{site.data.keyword.cloudaccesstraillong}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-at_events&interface=terraform) service. Whenever an API method is called, an event is generated that you can then track and audit from within Activity Tracker. The specific event type is listed for each individual method.
 
-
-
 ## Deployment IDs and CRNs
 {: #api-deployment}
 

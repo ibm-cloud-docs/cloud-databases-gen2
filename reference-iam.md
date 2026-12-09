@@ -306,14 +306,14 @@ You need to set the following service-to-service authorization policies.
 
 1. Service-to-service authorization between database service and independent backups service:
 
-  - Source service: Database service (for example, `databases-for-postgresql`)
-  - Target service: `Databases independent backups`
-  - Role: `Editor`
+    - Source service: Database service (for example, `databases-for-postgresql`)
+    - Target service: `Databases independent backups`
+    - Role: `Editor`
 
 2. Service-to-service authorization between database service and Resource group:
 
-  - Source service: Database service (for example, `databases-for-postgresql`)
-  - Target service: `Resource group only`
-  - Role: `Viewer`
+    - Source service: Database service (for example, `databases-for-postgresql`)
+    - Target service: `Resource group only`
+    - Role: `Viewer`
 
 For more information about setting up service-to-service authorizations, see [Using authorizations to grant access between services](/docs/iam?topic=iam-serviceauth&interface=ui){: external}.

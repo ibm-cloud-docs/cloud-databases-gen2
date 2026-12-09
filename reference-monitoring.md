@@ -1130,6 +1130,7 @@ Disk write latency mean
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="Disk write latency mean metric metadata" caption-side="top"}
 
+
 #### MySQL Maximum permitted number of simultaneous client connections.
 {: #ibm_databases_for_mysql_max_connections}
 
@@ -1221,6 +1222,7 @@ The number of threads in the thread cache.
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="The number of threads in the thread cache metric metadata" caption-side="top"}
 
+
 #### MySQL The rate of bytes received from all clients
 {: #ibm_databases_for_mysql_bytes_received_rate}
 
@@ -1273,6 +1275,7 @@ The rate of joins that did a full scan of the first table.
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="The rate of joins that did a full scan of the first table metric metadata" caption-side="top"}
 
+
 #### MySQL The rate of joins without keys that check for key usage after each row
 {: #ibm_databases_for_mysql_select_range_check_rate}
 
@@ -1285,6 +1288,7 @@ The rate of joins without keys that check for key usage after each row.
 | `Value Type`  | `count` |
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="The rate of joins without keys that check for key usage after each row metric metadata" caption-side="top"}
+
 
 #### MySQL The rate of queries that have taken more than long_query_time seconds
 {: #ibm_databases_for_mysql_slow_queries_rate}
@@ -1324,6 +1328,7 @@ The rate of sorts that were done by scanning the table.
 | `Value Type`  | `count` |
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="The rate of sorts that were done by scanning the table metric metadata" caption-side="top"}
+
 
 #### MySQL The rate of statements executed by the server
 {: #ibm_databases_for_mysql_questions_rate}
@@ -1390,6 +1395,7 @@ The rate of total command statements executed.
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="The rate of total command statements executed metric metadata" caption-side="top"}
 
+
 #### MySQL Used CPU for an instance
 {: #ibm_databases_for_mysql_cpu_used_percent}
 
@@ -1428,6 +1434,7 @@ How much disk space is used as a percentage of total disk available
 | `Value Type`  | `percent` |
 | `Segment By` | `Service instance, Service instance name` |
 {: caption="Used disk space for an instance metric metadata" caption-side="top"}
+
 
 ## Elasticsearch metrics
 {: #metrics-by-plan-elasticsearch}

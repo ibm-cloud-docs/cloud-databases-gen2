@@ -30,6 +30,7 @@ Find answers about how Gen 2 on {{site.data.keyword.cloud_notm}} VPC differs fro
 This FAQ summarizes the key differences for {{site.data.keyword.databases-for}} Gen 2 (VPC) and how it differs from the Classic (Gen 1) version.
 
 ---
+
 ### What is the main difference between Classic and Gen 2?
 {: #faq-1}
 

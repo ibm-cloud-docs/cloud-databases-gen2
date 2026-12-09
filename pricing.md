@@ -193,6 +193,7 @@ The monthly free allocation is calculated as the disk capacity per member multip
 
 ## Billing metrics reference
 {: #pricing-metrics}
+
 The following billing metrics are used to calculate charges for Gen 2 {{site.data.keyword.databases-for}} deployments.
 
 | Component | Description |
