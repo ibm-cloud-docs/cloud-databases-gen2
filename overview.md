@@ -20,6 +20,7 @@ Compare Gen 1 (Classic) and Gen 2 (VPC) {{site.data.keyword.databases-for}}, inc
 {: shortdesc}
 
 {{site.data.keyword.databases-for}} support an extensive portfolio of relational and non-relational (NoSQL) databases and integrations to support building a wide range of application types across all industries. The following page outlines the key differences between {{site.data.keyword.databases-for}} built on IBM’s Classic platform (Gen 1) and the latest VPC-based platform (Gen 2).
+
 ## Generation 1 (Classic)
 {: #gen1}
 

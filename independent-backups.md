@@ -807,7 +807,7 @@ Be aware of the following limitations:
 - You can create upto 50 on-demand backups per database instance.
 - On-demand backup on MySQL is not supported.
 
-## Next steps
+## Related resources for independent backups
 {: #independent-backups-next-steps-resources}
 
 - Learn about [backup pricing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-backup).

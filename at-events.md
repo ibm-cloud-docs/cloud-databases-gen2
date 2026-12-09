@@ -94,7 +94,7 @@ Deploy an [{{site.data.keyword.logs_full_notm}}](https://cloud.ibm.com/observabi
 
 
 
-Select your [{{site.data.keyword.databases-for}}](https://cloud.ibm.com/databases-overview/resources){: external} instance from the databases resource list. Then click on _Overview_ and scroll to the _Observability_ section. Click on *{{site.data.keyword.logs_full_notm}}* to view your logging instances. Click on _Open Dashboard_ to access the logs.
+Select your [{{site.data.keyword.databases-for}}](https://cloud.ibm.com/databases-overview/resources){: external} instance from the databases resource list. Then click on _Overview_ and scroll to the _Observability_ section. Click on _{{site.data.keyword.logs_full_notm}}_ to view your logging instances. Click on _Open Dashboard_ to access the logs.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the Observability page
 {: #at-events-log-launch-standalone}

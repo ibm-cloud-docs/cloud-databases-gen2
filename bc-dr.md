@@ -31,6 +31,7 @@ Learn how Gen 2 {{site.data.keyword.databases-for}} supports business continuity
 
 - To find out more about responsibility ownership for using {{site.data.keyword.cloud}} products between **{{site.data.keyword.IBM_notm}}** and customer see [Shared responsibilities for {{site.data.keyword.cloud_notm}} products](/docs/overview?topic=overview-shared-responsibilities).
 
+
 - For more information about your responsibilities when using **{{site.data.keyword.databases-for}}**, see [Shared responsibilities for {{site.data.keyword.databases-for}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-responsibilities-cloud-databases&interface=ui).
 
 ## Disaster recovery strategy
