@@ -28,4 +28,4 @@ Set up [resource notifications](/docs/support?topic=support-email-prefs#setting-
 ## Next Steps
 {: #getting-started-cdb-setup-notifs-next-steps}
 
-Now that you've set up {{site.data.keyword.cloud_notm}} notifications, you should [set up logging and monitoring](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-set-up-logging-monitoring) for your {{site.data.keyword.databases-for}} service instance.
+After you set up {{site.data.keyword.cloud_notm}} notifications, [set up logging and monitoring](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-set-up-logging-monitoring) for your {{site.data.keyword.databases-for}} service instance.

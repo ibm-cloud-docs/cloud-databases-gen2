@@ -29,34 +29,36 @@ All user-data management agents are also isolated, ensuring that your resources 
 ## Resource management
 {: #isolated-compute-resource-mgmt}
 
-In the isolated compute model, CPU and RAM resources are fixed at the time of provisioning. You can manually scale your deployment using the IBM Cloud UI, CLI, API, or Terraform. Disk autoscaling will be supported soon, while CPU and RAM autoscaling are unavailable.
+In the isolated compute model, CPU and RAM resources are fixed at the time of provisioning. You can manually scale your deployment by using the {{site.data.keyword.cloud_notm}} UI, CLI, API, or Terraform. CPU and RAM autoscaling are unavailable. Disk autoscaling is planned. 
 
-[{{site.data.keyword.monitoringfull}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-monitoring) can be integrated to help you track memory, disk space, and disk I/O utilization.
+You can integrate [{{site.data.keyword.monitoringfull}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-monitoring) to track memory, disk space, and disk I/O usage.
 
 ## Isolated compute capacity
 {: #isolated-compute-capacity}
 
-These management containers take up some overhead (10-12%) in your isolated compute instance, consuming a portion of the machine's CPU and RAM, with the remainder available for your database to use. A portion of the database capacity will be allocated to essential operations such as security, ensuring data integrity and protection. 
+These management containers take up some overhead (10-12%) in your isolated compute instance, consuming a portion of the machine's CPU and RAM, with the remainder available for your database to use. The service allocates a portion of the database capacity to essential operations such as security and data integrity. 
 
 ## Compute profile types
 {: #isolated-compute-profile-types}
 
 {{site.data.keyword.databases-for}} Gen 2 offers two types of compute profiles to match your workload requirements:
 
-- **Fixed profiles**: Predefined vCPU and RAM combinations that run on the newest available CPU generation, delivering the highest level of consistent and predictable performance.
+Fixed profiles
+:   Predefined vCPU and RAM combinations that run on the newest available CPU generation, delivering the highest level of consistent and predictable performance.
 
-- **Flex profiles**: Predefined vCPU and RAM combinations designed to run across available CPU generations, with dynamic placement optimized for cost.
+Flex profiles
+:   Predefined vCPU and RAM combinations designed to run across available CPU generations, with dynamic placement optimized for cost.
 
 Both profile types run on single-tenant compute instances with hypervisor-level isolation. Storage is configured independently of the compute profile, allowing separate disk configuration.
 
 ## Compute sizing
 {: #isolated-compute-sizing}
 
-Each machine profile offers size options with defined CPU and RAM. This machine will be exclusively assigned to running your database instance. Storage is configured separately, allowing disk and IOPS customization.
+Each machine profile offers configuration options with defined CPU and RAM. The machine is assigned exclusively to your database instance. Storage is configured separately, allowing disk and IOPS customization.
 
-Scale your database and change your machine size using your preferred method: the [Cloud Databases CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), the [Cloud Databases API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api), or using [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database){: external}.
+Scale your database and change your machine profile using your preferred method: the [Cloud Databases CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference), the [Cloud Databases API](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-api), or using [Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/database){: external}.
 
-## Size selections in the UI
+## Host profile selections in the UI
 {: #isolated-compute-sizing-ui}
 {: ui}
 
@@ -86,13 +88,13 @@ Isolated compute offers two profile types: Fixed profiles with predefined config
 
 {: caption="Flex profile UI selections" caption-side="bottom"}
 
-## Size selections in the CLI
+## Host profile selections in the CLI
 {: #isolated-compute-sizing-cli}
 {: cli}
 
 Isolated compute offers two profile types: Fixed profiles with predefined configurations and Flex profiles with customizable resource allocation.
 
-The host_flavor parameter defines your Compute sizing. Input the appropriate value for your desired size.
+The host_flavor parameter defines your compute profile. Input the value for the host profile that you want.
 
 ### Fixed profiles
 {: #isolated-compute-fixed-cli}
@@ -118,13 +120,13 @@ The host_flavor parameter defines your Compute sizing. Input the appropriate val
 
 {: caption="Flex profile CLI selections" caption-side="bottom"}
 
-## Size selections in the API
+## Host profile selections in the API
 {: #isolated-compute-sizing-api}
 {: api}
 
 Isolated compute offers two profile types: Fixed profiles with predefined configurations and Flex profiles with customizable resource allocation.
 
-The host_flavor parameter defines your Compute sizing. Input the appropriate value for your desired size.
+The host_flavor parameter defines your compute profile. Input the value for the host profile that you want.
 
 ### Fixed profiles
 {: #isolated-compute-fixed-api}
@@ -150,13 +152,13 @@ The host_flavor parameter defines your Compute sizing. Input the appropriate val
 
 {: caption="Flex profile API selections" caption-side="bottom"}
 
-## Size selections in Terraform
+## Host profile selections in Terraform
 {: #isolated-compute-sizing-terraform}
 {: terraform}
 
 Isolated compute offers two profile types: Fixed profiles with predefined configurations and Flex profiles with customizable resource allocation.
 
-The host_flavor parameter defines your Compute sizing. Input the appropriate value for your desired size.
+The host_flavor parameter defines your compute profile. Input the value for the host profile that you want.
 
 ### Fixed profiles
 {: #isolated-compute-fixed-terraform}

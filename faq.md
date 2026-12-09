@@ -25,12 +25,12 @@ Find answers about how Gen 2 on {{site.data.keyword.cloud_notm}} VPC differs fro
 ## Overview
 {: #faq-overview}
 
-{{site.data.keyword.databases-for}} Gen 2 is built on **IBM Cloud VPC infrastructure**, replacing the older Classic infrastructure used by Gen 1 services. VPC provides stronger performance, enhanced security, modernized networking, and better operational controls for managed databases.
+{{site.data.keyword.databases-for}} Gen 2 is built on **{{site.data.keyword.cloud_notm}} VPC infrastructure**, replacing the older Classic infrastructure used by Gen 1 services. VPC provides stronger performance, enhanced security, modernized networking, and better operational controls for managed databases.
 
 This FAQ summarizes the key differences for {{site.data.keyword.databases-for}} Gen 2 (VPC) and how it differs from the Classic (Gen 1) version.
 
 ---
-### 1. What is the biggest difference between Classic and Gen 2?
+### What is the main difference between Classic and Gen 2?
 {: #faq-1}
 
 Classic services run on IBM's Original **Classic Platform**, while Gen 2 runs on **VPC (Virtual Private Cloud)** with software-defined networking.
@@ -49,7 +49,7 @@ Classic services run on IBM's Original **Classic Platform**, while Gen 2 runs on
 {: caption="Key differences" caption-side="bottom"}
 
 
-### 2. Why should I choose Gen 2?
+### Why should I choose Gen 2?
 {: #faq-2}
 
 Gen 2 provides:
@@ -60,7 +60,7 @@ Gen 2 provides:
 - Faster provisioning and automation alignment.
 - Long-term strategic alignment with {{site.data.keyword.cloud}}
 
-### 3. Does Gen 2 have any limitations compared to Classic?
+### Does Gen 2 have any limitations compared to Classic?
 {: #faq-3}
 
 Yes, the following limitations exist at this point:
@@ -68,13 +68,13 @@ Yes, the following limitations exist at this point:
 - Montreal, Chennai, Mumbai, Frankfurt, and Washington DC region only.
 - Context-based restrictions (CBR) is not yet supported.
 
-### 4. Do Gen 2 databases support the same features as Gen 1?
+### Do Gen 2 databases support the same features as Gen 1?
 {: #faq-4}
 
-Gen 2 supports the same core database engines and delivers improved performance, security, and operational capabilities on VPC. Some Gen 1 features and use cases are still being added to Gen 2 as the platform expands, but coverage is increasing rapidly. Most workloads will run normally on Gen 2 today, and full use case parity will continue to grow over time. To track the differences between Gen 1 and Gen 2 Databases, check out the [Overview page](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2).
+Gen 2 supports the same core database engines and delivers improved performance, security, and operational capabilities on VPC. Some Gen 1 features and use cases are still being added to Gen 2 as the platform expands, but coverage continues to grow. Most workloads run normally on Gen 2 today. To track the differences between Gen 1 and Gen 2 databases, see the [overview](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2).
 
 
-### 5. Are there differences in hosting models between Gen 1 and Gen 2?
+### Are there differences in hosting models between Gen 1 and Gen 2?
 {: #faq-5}
 
 Gen 2 instances currently offer fixed, Isolated Compute profiles only. These profiles run on newer hardware built on 4th Gen Intel® Xeon® Scalable processors (Sapphire Rapids).
@@ -89,7 +89,7 @@ The following table explains the differences between Shared Compute and Isolated
 {: caption="Differences in hosting models" caption-side="bottom"}
 
 
-### 6. How does performance differ between Classic and Gen 2?
+### How does performance differ between Classic and Gen 2?
 {: #faq-6}
 
 Gen 2 is built on newer underlying infrastructure that provides higher baseline capabilities, such as:
@@ -103,21 +103,21 @@ Gen 2 is built on newer underlying infrastructure that provides higher baseline 
 - Snapshot-based backups that do not impact database performance.
 - Restores in the background while you can use the database. Thus, restore times are less dependent on database size.
 
-However, application-level performance improvements will vary depending on workload characteristics, data access patterns and service configuration. While Gen 2 offers a more powerful platform, performance outcomes are not guaranteed and may differ based on your specific workload.
+However, application-level performance improvements vary depending on workload characteristics, data access patterns, and service configuration. Performance outcomes depend on your specific workload and are not guaranteed.
 
 
-### 7. What about security differences?
+### What about security differences?
 {: #faq-7}
 
 Gen 2 delivers:
 
-- Private only access via Virtual Private Endpoints (VPEs).
+- Private-only access through Virtual Private Endpoints (VPEs).
 - Cloud-native networking (VPN, LBaaS, NAT).
 - Unified IAM integration.
 - Consistent encryption at rest/in transit.
 
 
-### 8. Does Gen 2 change backup and restore capabilities?
+### Does Gen 2 change backup and restore capabilities?
 {: #faq-8}
 
 Yes, with:
@@ -129,7 +129,7 @@ Yes, with:
 For more information, see [Comparison of Gen 1 and Gen 2 backups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-comparison-backups#independent-backups-features).
 
 
-### 9. How does high availability differ?
+### How does high availability differ?
 {: #faq-9}
 
 Gen 2 provides:
@@ -139,12 +139,12 @@ Gen 2 provides:
 - Up to 2 HA nodes + 1 DR replica in some database offerings.
 
 
-### 10. Are there pricing changes?
+### Are there pricing changes?
 {: #faq-10}
 
-Yes. {{site.data.keyword.cloud}} Gen 2 Databases use the same pricing model as Gen 1, but the overall pricing structure is more aligned with broader market expectations. Backup-related pricing now follows a snapshot-based model consistent with standard database-industry practices. Storage costs are also approximately 60% lower. The exact impact on your workload depends on the your service and configuration.
+Yes. {{site.data.keyword.cloud}} Gen 2 Databases use the same pricing model as Gen 1, but the overall pricing structure is more aligned with broader market expectations. Backup-related pricing now follows a snapshot-based model consistent with standard database-industry practices. Storage costs are also reduced by approximately 60%. The exact impact on your workload depends on your service and configuration.
 
-### 11. Do Gen 2 database services integrate better with automation tools?
+### Do Gen 2 database services integrate better with automation tools?
 {: #faq-11}
 
 Yes. Gen 2 Databases provide stronger integration with {{site.data.keyword.cloud}} automation tooling through:
@@ -155,7 +155,7 @@ Yes. Gen 2 Databases provide stronger integration with {{site.data.keyword.cloud
 - {{site.data.keyword.cloud}} CLI support through Resource Controller CLI.
 
 
-### 12. How does the CLI differ between Gen 1 and Gen 2?
+### How does the CLI differ between Gen 1 and Gen 2?
 {: #faq-12}
 
 |  Classic CLI | Gen 2 CLI|
@@ -165,10 +165,10 @@ Yes. Gen 2 Databases provide stronger integration with {{site.data.keyword.cloud
 | **Does not work** with Gen 2 services | Works with Gen 2 compute models and VPE networking |
 {: caption="Differences in CLI" caption-side="bottom"}
 
-Gen 2 does not currently support the Databases CLI (CDB) plugin. For Gen 2 instances, you must use the IBM Cloud Resource Controller CLI commands. This includes operations like creating instances, updating configurations, and managing service credentials. See the [CLI reference](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference) documentation for Gen 2-specific commands.
+Gen 2 does not currently support the Databases CLI (CDB) plugin. For Gen 2 instances, you must use the {{site.data.keyword.cloud_notm}} Resource Controller CLI commands. This includes operations like creating instances, updating configurations, and managing service credentials. See the [CLI reference](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference) documentation for Gen 2-specific commands.
 
 
-### 13. Do monitoring and logging tools change?
+### Do monitoring and logging tools change?
 {: #faq-13}
 
 No. Both Gen 1 and Gen 2 instances fully integrate with:

@@ -17,7 +17,7 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
-Learn how Gen 2 {{site.data.keyword.databases-for}} pricing depends on the database, compute profile, vCPU, RAM, disk storage, and backup size and retention, and estimate costs.
+Learn how Gen 2 {{site.data.keyword.databases-for}} pricing depends on the database, compute profile, vCPU, RAM, disk storage, and backup storage and retention, and estimate costs.
 {: shortdesc}
 
 The charge for an {{site.data.keyword.databases-for}} instance is determined by the following five factors:
@@ -26,7 +26,7 @@ The charge for an {{site.data.keyword.databases-for}} instance is determined by 
 - Quantity of vCPU allocated per database instance member
 - GB of RAM allocated per database instance member
 - GB of disk storage allocated per database instance member
-- Backup size and retention
+- Backup storage and retention
 
 | Database | Database type | Default configuration|
 | --- | --- | --- |
@@ -38,7 +38,7 @@ The charge for an {{site.data.keyword.databases-for}} instance is determined by 
 | {{site.data.keyword.messages-for-rabbitmq}} | Messaging | 3-member |
 {: caption="Out of the box configurations per database" caption-side="bottom"}
 
-Each database instance consists of two or three members, depending on the database type, with each member holding a copy of the data to provide resiliency and high availability. Gen 2 {{site.data.keyword.databases-for}} instances are only available with [Isolated compute](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui) hosting. Isolated compute offers a choice of standard vCPU x RAM resource profiles that are hosted on single-tenant compute instances for maximum workload isolation and security. Disk storage capacity per member is specified independently of the vCPU x RAM profile selected. Gen 2 deployments depend on regional availability, for more information, see [Isolated Compute sizing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui#isolated-compute-sizing-ui).
+Each database instance consists of two or three members, depending on the database type, with each member holding a copy of the data to provide resiliency and high availability. Gen 2 {{site.data.keyword.databases-for}} instances are only available with [Isolated compute](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui) hosting. Isolated compute offers a choice of standard vCPU x RAM resource profiles that are hosted on single-tenant compute instances for maximum workload isolation and security. Disk storage capacity per member is specified independently of the vCPU x RAM profile selected. Gen 2 deployments depend on regional availability, for more information, see [Isolated compute host profiles](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui#isolated-compute-sizing-ui).
 
 ## Compute profile options
 {: #pricing-profile-options}
@@ -108,7 +108,7 @@ For example, a 2-member {{site.data.keyword.databases-for}} deployment with 5 GB
 ## Backups pricing for Gen 2 instances
 {: #pricing-backup}
 
-Gen 2 {{site.data.keyword.databases-for}} uses independent backups with a snapshot-based model. Pricing is aligned to the size of your provisioned database storage. Snapshots are block-level incremental copies, so you are billed based on how much data has changed since the last snapshot, not just the total size of your database.
+Gen 2 {{site.data.keyword.databases-for}} uses independent backups with a snapshot-based model. Pricing is aligned to the capacity of your provisioned database storage. Snapshots are block-level incremental copies, so you are billed based on how much data has changed since the last snapshot, not just the total amount of data in your database.
 
 By default, all Gen 2 {{site.data.keyword.databases-for}} provides a daily backup that is stored for 30 days. These backups, and any on-demand backups you make, all count toward the free allocation.
 
@@ -130,10 +130,10 @@ For more information about independent backups, see [Understanding independent b
 ### Free allocation
 {: #pricing-storage-free}
 
-- You receive free backup storage equal to the provisioned disk size per member multiplied by the number of members in your deployment.
+- You receive free backup storage equal to the provisioned disk capacity per member multiplied by the number of members in your deployment.
 - This includes both automated daily backups and manual (on-demand) snapshots.
 
-To help manage variability in monthly charges, especially during failover events or update events, the free backup storage {{site.data.keyword.databases-for}} with every instance is for each member. This buffer ensures that when a failover or cluster update occurs, resulting in a switch in the database primary, it does not result in unexpected costs. In the rare case where there’s no update or failover activity during a given month, your usage may fall below the free allocation, and you'll be charged less accordingly. This approach gives you predictable pricing while still accounting for the realities of high availability.
+To help manage variability in monthly charges, especially during failover events or update events, the free backup storage {{site.data.keyword.databases-for}} with every instance is for each member. This buffer ensures that when a failover or cluster update occurs, resulting in a switch in the database primary, it does not result in unexpected costs. In the rare case where there’s no update or failover activity during a given month, your usage might be less than the free allocation, and you'll be charged less accordingly. This approach gives you predictable pricing while still accounting for the realities of high availability.
 
 - Example: If a 3-member {{site.data.keyword.databases-for}} deployment is provisioned with 100 GB of disk per member, you get 300 GB of backup storage included at no cost.
 
@@ -149,7 +149,7 @@ To help manage variability in monthly charges, especially during failover events
 
 - Day 1: A full snapshot is taken from the current primary. This consumes 100 GB of snapshot storage.
 
-This models the worst case scenario where the full snapshot is equal to the file system. In practice, especially for new databases (which will grow over time), the snapshot size is often smaller, reducing your backup bill.
+This models the worst case scenario where the full snapshot is equal to the file system. In practice, especially for new databases (which will grow over time), the snapshot often uses less storage, reducing your backup bill.
 {: note}
 
 - Day 2-16: You write 10 GB of new data per day. Snapshots are incremental and only store changes. Over 15 days, this adds 150 GB, bringing total snapshot usage to 100 GB + 150 GB = 250 GB.
@@ -176,7 +176,7 @@ For example, if a three-member {{site.data.keyword.databases-for}} deployment is
 
 The free allocation applies only while the database instance is active. If the instance is disabled, any existing backups continue to exist but are fully billable and do not qualify for the free allocation. If backups remain after the database instance is deleted, those backups are also fully billable and do not qualify for the free allocation.
 
-The monthly free allocation is calculated as the disk size per member multiplied by the number of members. This allocation does not change if the disk size is scaled later in the month. It applies only to backups created in that same month and does not apply to backups from previous months.
+The monthly free allocation is calculated as the disk capacity per member multiplied by the number of members. This allocation does not change if the disk capacity is scaled later in the month. It applies only to backups created in that same month and does not apply to backups from previous months.
 {: note}
 
 ## Scaling per member
@@ -187,8 +187,8 @@ The monthly free allocation is calculated as the disk size per member multiplied
 | Resource | Minimum | Maximum | Scaling granularity |
 | ---------- | ----- | ----- | ------- |
 | Disk | 5 GB per member | 4 TB per member | 1024 MB per member |
-| RAM | 16 GB | 240 GB | Isolated compute – Resource scaling with host sizes |
-| CPU | 4 vCPU | 48 vCPU| Isolated compute – Resource scaling with host sizes |
+| RAM | 16 GB | 240 GB | Isolated compute – Resource scaling with host profiles |
+| CPU | 4 vCPU | 48 vCPU| Isolated compute – Resource scaling with host profiles |
 {: caption="Scaling limits" caption-side="bottom"}
 
 ## Billing metrics reference
@@ -197,7 +197,7 @@ The following billing metrics are used to calculate charges for Gen 2 {{site.dat
 
 | Component | Description |
 | --- | --- |
-| Compute | Defines the CPU and memory resources allocated to each database member. Available in a range of predefined host sizes, for example **HOST_FOUR_SIXTEEN_FLEX** provides **4 vCPUs and 16 GB RAM** per member. |
+| Compute | Defines the CPU and memory resources allocated to each database member. Available in a range of predefined host profiles, for example **HOST_FOUR_SIXTEEN_FLEX** provides **4 vCPUs and 16 GB RAM** per member. |
 | Storage | Persistent database storage backed by IBM Cloud VPC Block Storage. Storage is provisioned using the **5 IOPS/GB performance tier** and billed based on allocated capacity using **GIGABYTE_HOUR_DISK_GEN2**. |
 | Backups | Automated backups used for recovery and point-in-time restore. Backup storage is billed separately using **GIGABYTE_MONTH_BACKUP_GEN2**. |
 {: caption="Core deployment components and billing dimensions" caption-side="bottom"}

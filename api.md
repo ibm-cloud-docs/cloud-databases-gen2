@@ -21,7 +21,7 @@ keywords: api
 Use the Resource Controller API to list, get, and provision Gen 2 {{site.data.keyword.databases-for}} instances, with authentication, errors, pagination, and rate limits.
 {: shortdesc}
 
-The {{site.data.keyword.databases-for}} API generally utilizes the [Resource Controller API](/docs/apis/resource-controller/resource-controller#intro){: external} for operation purposes. Use this API document to work with your data services.
+The {{site.data.keyword.databases-for}} API uses the [Resource Controller API](/docs/apis/resource-controller/resource-controller#intro){: external} for operation purposes. Use this API document to work with your data services.
 {: note}
 
 ## Authentication
@@ -397,7 +397,7 @@ Input Parameters
          - `host_flavor` (String) - The host flavor ID (for example, `b3c.8x32.encrypted`).
          - `version` (String) - The database version (for example, `"18"`).
       - `encryption` (Object, optional) - Disk encryption settings.
-         - `disk` (String) - CRN of the Key Protect key for disk encryption.
+         - `disk` (String) - CRN of the {{site.data.keyword.keymanagementserviceshort}} key for disk encryption.
       - `$schema` (Object) - Schema metadata.
          - `version` (String) - Schema version, must be `"1.0.0"`.
 
