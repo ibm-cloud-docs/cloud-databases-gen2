@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: cloud databases gen 2 overview
 
@@ -11,12 +11,12 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Overview of Gen 1 (Classic) and Gen 2 (VPC)
+# Comparing Gen 1 (Classic) and Gen 2 (VPC) {{site.data.keyword.databases-for}}
 {: #overview-gen1-gen2}
 
 [Gen 2]{: tag-purple}
 
-Compare Gen 1 (Classic) and Gen 2 (VPC) database instances to choose the platform that fits your application.
+Compare Gen 1 (Classic) and Gen 2 (VPC) {{site.data.keyword.databases-for}}, including feature, performance, access, compliance, and security differences, to choose a platform.
 {: shortdesc}
 
 {{site.data.keyword.databases-for}} support an extensive portfolio of relational and non-relational (NoSQL) databases and integrations to support building a wide range of application types across all industries. The following page outlines the key differences between {{site.data.keyword.databases-for}} built on IBM’s Classic platform (Gen 1) and the latest VPC-based platform (Gen 2).

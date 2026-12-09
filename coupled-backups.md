@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,12 +12,12 @@ keywords: backups, new deployment, source deployment, backup, back up, ondemand 
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Managing coupled backups
+# Managing coupled backups for Gen 2 {{site.data.keyword.databases-for}}
 {: #dashboard-backups}
 
 [Gen 2]{: tag-purple}
 
-Create, view, and restore the automated daily and on-demand backups of your Gen 2 database instances.
+Create, view, and restore automated daily and on-demand backups of Gen 2 {{site.data.keyword.databases-for}} instances, with backup encryption and cross-account restore.
 {: shortdesc}
 
 {{site.data.keyword.databases-for}} Gen 2 provides automated daily backups and on-demand backups for your database instances. Backups are encrypted either with an automatic key or your own key if you use Bring Your Own Key (BYOK). You can restore a backup to a new instance of {{site.data.keyword.databases-for}}.
@@ -30,7 +30,7 @@ This topic covers backup management for all Gen 2 {{site.data.keyword.databases-
 
 - **Lifecycle**: Backups are tied to the database instance lifecycle and are deleted when the instance is deleted
 - **Retention**: Backups are kept for 30 days
-- **Encryption**: Backups are encrypted at rest with AES-256 encryption
+- **Encryption**: Backups are encrypted at rest with Advanced Encryption Standard (AES) 256-bit encryption
 - **Restoration**: Backups can only be restored within the same region where they were created
 - **Types**: Both automatic (daily) and on-demand (manual) backups are available
 
@@ -139,7 +139,7 @@ By default, restoring from a backup provisions an instance with the preferred ve
 {: #restore-backup-api}
 {: api}
 
-The [Resource Controller API](/apidocs/resource-controller/resource-controller){: external} supports provisioning and restoring database instances. The create request is a `POST` to the [`/resource_instances`](/apidocs/resource-controller/resource-controller#create-resource-instance) endpoint.
+The [Resource Controller API](/docs/apis/resource-controller/resource-controller){: external} supports provisioning and restoring database instances. The create request is a `POST` to the [`/resource_instances`](/docs/apis/resource-controller/resource-controller#create-resource-instance) endpoint.
 
 ```sh
 curl -X POST \
@@ -211,4 +211,4 @@ To restore a backup to a different account:
 ## Business continuity and disaster recovery
 {: #backup-bcdr}
 
-{{site.data.keyword.databases-for}} provides mechanisms to protect your data and restore service functions. For more information (including [Backup Storage Regions](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-bc-dr&interface=ui#bc-dr-single-region-backups){: external}), see [Understanding business continuity and disaster recovery for {{site.data.keyword.databases-for}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-bc-dr){: external}.
+{{site.data.keyword.databases-for}} provides mechanisms to protect your data and restore service functions. For more information (including [Backup Storage Regions](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-bc-dr#bc-dr-single-region-backups){: external}), see [Understanding business continuity and disaster recovery for {{site.data.keyword.databases-for}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-bc-dr){: external}.

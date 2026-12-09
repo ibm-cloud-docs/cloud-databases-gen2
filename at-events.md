@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: activity tracker
 
@@ -14,13 +14,13 @@ subcollection: cloud-databases-gen2
 
 
 
-# Activity tracking events
+# Activity tracking events for Gen 2 {{site.data.keyword.databases-for}}
 {: #at_events}
 
 [Gen 2]{: tag-purple}
 
 
-View the activity tracking events that Gen 2 database instances generate to investigate unusual activity and support audits.
+View the activity tracking events that Gen 2 {{site.data.keyword.databases-for}} instances generate to investigate unusual activity and support audit and compliance efforts.
 {: shortdesc}
 
 {{site.data.keyword.cloud}} services, such as {{site.data.keyword.databases-for}}, generate activity tracking events that capture changes to the state of a service. These events help you identify critical actions, investigate unusual activity, and support audit and compliance efforts.
@@ -90,14 +90,14 @@ Create an {{site.data.keyword.logs_full_notm}} instance and configure {{site.dat
 Deploy an [{{site.data.keyword.logs_full_notm}}](https://cloud.ibm.com/observability/logging){: external} instance to visualize and alert on events that are generated in your account and routed by {{site.data.keyword.atracker_full_notm}} to an {{site.data.keyword.logs_full_notm}} instance.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the {{site.data.keyword.databases-for}} dashboard
-{: #log-launch-integrated}
+{: #at-events-log-launch-integrated}
 
 
 
 Select your [{{site.data.keyword.databases-for}}](https://cloud.ibm.com/databases-overview/resources){: external} instance from the databases resource list. Then click on _Overview_ and scroll to the _Observability_ section. Click on *{{site.data.keyword.logs_full_notm}}* to view your logging instances. Click on _Open Dashboard_ to access the logs.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the Observability page
-{: #log-launch-standalone}
+{: #at-events-log-launch-standalone}
 
 
 
@@ -119,4 +119,4 @@ The following table lists the activity tracking event actions that {{site.data.k
 
 The `service_name` field indicates the type of {{site.data.keyword.databases-for}} instance. For example, `databases-for-postgresql` or `messages-for-rabbitmq`.
 
-Auditing of global events, such as `<service_name>.instance.create`, is covered by the {{site.data.keyword.cloud_notm}} global event. For more resource-related global events, see [Auditing events for service instances](/docs/atracker?topic=atracker-at_events_rc).
+Auditing of global events, such as `<service_name>.instance.create`, is covered by the {{site.data.keyword.cloud_notm}} global event.

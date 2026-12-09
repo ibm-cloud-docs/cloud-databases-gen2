@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -11,13 +11,13 @@ keywords: bring your own key, byok, cryptoshredding, key rotation, key rotation 
 
 {{site.data.keyword.attribute-definition-list}}
 
-# {{site.data.keyword.keymanagementserviceshort}} integration
+# Encrypting {{site.data.keyword.databases-for}} with your own {{site.data.keyword.keymanagementserviceshort}} keys
 {: #key-protect}
 
 [Gen 2]{: tag-purple}
 
 
-Use your own encryption keys from {{site.data.keyword.keymanagementserviceshort}} to encrypt Gen 2 database instances and their backups.
+Use your own {{site.data.keyword.keymanagementserviceshort}} encryption keys to encrypt Gen 2 {{site.data.keyword.databases-for}} instances and backups, including how to create keys and grant authorization.
 {: shortdesc}
 
 The data that you store in {{site.data.keyword.databases-for}} is encrypted by default by using randomly generated keys. To control the encryption keys, you can Bring Your Own Key (BYOK) through [{{site.data.keyword.keymanagementservicelong_notm}}](/docs/key-protect?topic=key-protect-integrate-services) and use one of your own keys to encrypt your databases and backups.
@@ -77,7 +77,7 @@ If you want to set up a more restrictive authorization policy, configure your po
 
 1. Create an authorization policy to allow the {{site.data.keyword.databases-for}} service to access the {{site.data.keyword.keymanagementserviceshort}} service instance via the IAM REST API.
 
-For a full API reference, see  the [IAM Policy Management API](https://cloud.ibm.com/apidocs/iam-policy-management#create-policy){: external}.
+For a full API reference, see  the [IAM Policy Management API](/docs/apis/iam-policy-management#create-policy){: external}.
 {: note}
 
 ```bash

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,7 +12,7 @@ keywords: independent backups, decoupled backups, backup lifecycle, backup manag
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Managing independent backups
+# Managing independent backups for Gen 2 {{site.data.keyword.databases-for}}
 {: #independent-backups}
 
 [Gen 2]{: tag-purple}
@@ -20,7 +20,7 @@ keywords: independent backups, decoupled backups, backup lifecycle, backup manag
 Independent backups are currently available only for {{site.data.keyword.databases-for-postgresql}}, {{site.data.keyword.databases-for-mongodb}}, {{site.data.keyword.databases-for-redis}}, {{site.data.keyword.databases-for-elasticsearch}},  and {{site.data.keyword.databases-for-mysql}}.
 {: important}
 
-Understand independent backups, which are separate service instances that keep your backup data after the source database is deleted.
+Understand independent backups, which are separate service instances that keep your Gen 2 {{site.data.keyword.databases-for}} backup data after the source database is deleted.
 {: shortdesc}
 
 Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle, allowing you to retain backup data even after the source database instance is deleted. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#independent-backups-billing).
@@ -251,7 +251,7 @@ resource "ibm_database" "backup_configuration_test" {
 {: terraform}
 
 ### Taking an on-demand backup in the UI
-{: #ondemand-backup-ui}
+{: #independent-ondemand-backup-ui}
 {: ui}
 
 If you plan to make major changes to your instance, like scaling or removing databases, tables, collections, on-demand backups are useful. It can also be useful if you need to back up on a schedule. On-demand backups are kept for 30 days.
@@ -424,7 +424,7 @@ Example:
 {: api}
 
 #### Restoring a backup in the UI
-{: #restore-backup-ui}
+{: #independent-restore-backup-ui}
 {: ui}
 
 To restore a backup to a new service instance:
@@ -437,7 +437,7 @@ To restore a backup to a new service instance:
 4. Click **Restore backup**. A "restore from backup started" message appears. Clicking **Your new instance is available now** takes you to your _Resources List_.
 
 #### Restoring a backup in the CLI
-{: #restore-backup-cli}
+{: #independent-restore-backup-cli}
 {: cli}
 
 The Resource Controller supports provisioning of database instances, and provisioning and restoring are the responsibility of the Resource Controller CLI. Use the [`resource service-instance-create`](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_service_instance_create) command.
@@ -464,7 +464,7 @@ The previous command will restore a backup to a machine of the same configuratio
 
 
 ##### Optional parameters in the CLI
-{: #restore-cli-optional}
+{: #independent-restore-cli-optional}
 {: cli}
 
 Optional parameters are available through the CLI. Use them if you need to customize resources, change the hosting model, or use a Key Protect key for BYOK encryption on the new instance. See the following example:
@@ -483,10 +483,10 @@ A pre-formatted command for a specific backup is available in detailed view of t
 By default, restoring from a backup provisions an instance with the preferred version of the database type, not the version of the instance you restore from. Gen 2 {{site.data.keyword.databases-for}} currently only support one version per database. Over time, new versions will be released, and when a new version becomes available, you can move to that version with a restore from a backup.
 
 #### Restoring a backup through the API
-{: #restore-backup-api}
+{: #independent-restore-backup-api}
 {: api}
 
-The [Resource Controller API](/apidocs/resource-controller/resource-controller){: external} supports provisioning and restoring database instances. The create request is a `POST` to the [`/resource_instances`](/apidocs/resource-controller/resource-controller#create-resource-instance) endpoint.
+The [Resource Controller API](/docs/apis/resource-controller/resource-controller){: external} supports provisioning and restoring database instances. The create request is a `POST` to the [`/resource_instances`](/docs/apis/resource-controller/resource-controller#create-resource-instance) endpoint.
 
 ```sh
 curl -X POST \
@@ -516,7 +516,7 @@ The parameters `name`, `target`, `resource_group`, and `resource_plan_id` are al
 The previous command will restore a backup to a machine of the same configuration and on the same hosting model as your original deployment.
 
 ##### Optional parameters in the API
-{: #restore-api-optional}
+{: #independent-restore-api-optional}
 {: api}
 
 Optional parameters are available through the Resource Controller API. Use them if you need to customize resources, change the host size, deploy to a specific version, or use a Key Protect key for BYOK encryption on the new instance.
@@ -524,7 +524,7 @@ Optional parameters are available through the Resource Controller API. Use them 
 If you need to adjust resources, add any of the optional parameters `key_protect_key`, `storage_gb`, `host_flavor` or `version` and their preferred values to the body of the request.
 
 ### Backup encryption
-{: #backup-encryption}
+{: #independent-backup-encryption}
 
 Independent backups are encrypted at rest with the same encryption as the database instance. If you use Key Protect to manage your encryption for the database, your backups are encrypted with the same key. For more information, see [Key Protect integration](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect).
 
@@ -720,7 +720,7 @@ Deleting a backup is permanent and cannot be undone. Ensure you no longer need t
 {: #independent-backups-next-steps}
 
 - Learn about [backup pricing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-backup).
-- Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq#faq-backups).
+- Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq-backups).
 - Understand [your responsibilities](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-responsibilities-cloud-databases) for managing backups.
 
 ## Transition from coupled backups
@@ -796,5 +796,5 @@ Be aware of the following limitations:
 {: #independent-backups-next-steps-resources}
 
 - Learn about [backup pricing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-backup).
-- Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq#faq-backups).
+- Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq-backups).
 - Understand [your responsibilities](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-responsibilities-cloud-databases) for managing backups.

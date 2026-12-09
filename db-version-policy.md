@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,12 +12,12 @@ keywords: version for cloud-databases, database version, end of life, end-of-lif
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Versioning policy
+# {{site.data.keyword.databases-for}} Gen 2 versioning and end-of-life policy
 {: #versioning-policy}
 
 [Gen 2]{: tag-purple}
 
-Learn how Gen 2 database versions are released, supported, and retired, and how to plan for version end of life.
+Learn how Gen 2 {{site.data.keyword.databases-for}} versions are released, supported, and retired, how to subscribe to version updates, and how major version end of life works.
 {: shortdesc}
 
 This topic describes the versioning policy for {{site.data.keyword.databases-for}} Gen 2. For the versioning policy for Gen 1, see [Versioning policy for Gen 1](/docs/cloud-databases?topic=cloud-databases-versioning-policy).
@@ -29,7 +29,7 @@ This topic describes the versioning policy for {{site.data.keyword.databases-for
 | **Gen 1** | {{site.data.keyword.databases-for}} continues to provide supported, stable, and secure database versions across both platforms. Gen 1 customers remain on actively maintained major versions and continue to receive minor version updates, security patches, and platform support in accordance with the published lifecycle policy. |
 {: caption="Versioning policy by platform" caption-side="top"}
 
-When you provision a {{site.data.keyword.databases-for}} instance, you can choose from the versions currently available on {{site.data.keyword.cloud}}. Find the latest versions from the [catalog pages](https://cloud.ibm.com/catalog?category=databases){: external}, the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases?topic=cloud-databases-cdb-reference#deployables-show){: external}, or the [{{site.data.keyword.databases-for}} API](/apidocs/cloud-databases-api/cloud-databases-api-v5#listdeployables){: external}.
+When you provision a {{site.data.keyword.databases-for}} instance, you can choose from the versions currently available on {{site.data.keyword.cloud}}. Find the latest versions from the [catalog pages](https://cloud.ibm.com/catalog?category=databases){: external}, the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases?topic=cloud-databases-cdb-reference#deployables-show){: external}, or the [{{site.data.keyword.databases-for}} API](/docs/apis/cloud-databases-api/cloud-databases-api-v5#listdeployables){: external}.
 
 ## Major versions defined
 {: #version-definitions}
@@ -58,9 +58,9 @@ Forced automatic upgrade to the next supported version after end of life
     {: important}
 
     * No SLAs are provided for this type of forced upgrade.
-    * Data loss might occur.
-    * Applications might experience downtime.
-    * Applications might stop working if they have any incompatibilities with the new database version.
+    * Data loss can occur.
+    * Applications can experience downtime.
+    * Applications can stop working if they have any incompatibilities with the new database version.
     * You cannot control the timing of the forced upgrade of your instances.
     * There is no rollback process for forced upgrades.
     * Therefore, upgrade {{site.data.keyword.databases-for}} instances to the latest version available as soon as possible after that version is made available.
@@ -113,9 +113,9 @@ The amount of advance notice provided for the end-of-life date of a major databa
 
 When the open-source community or vendor announces an end-of-maintenance date in advance, notifications about the upcoming end-of-life date might be provided through the following channels:
 
-1. **{{site.data.keyword.cloud_notm} status page announcement**: For example: [End of support notices](https://cloud.ibm.com/status/announcement?query=End+of+Support+Notices){: external}.
-2. **Service release notes**: For example: [{{site.data.keyword.databases-for-postgresql}} version 12 end of life on January 22, 2025](/docs/databases-for-postgresql?topic=databases-for-postgresql-postgresql-relnotes#databases-for-postgresql-18jan2023){: external}
-3. **Email notification**: Email notifications are sent if your account notification settings are configured to include email addresses. The email contains a *Notifications* link that takes you to the **Notifications Management** page. For more information, see [Setting up distribution lists for {{site.data.keyword.cloud_notm}} notifications](https://cloud.ibm.com/docs/account?topic=account-add-users-distribution-list){: external} and [Setting email preferences for notifications](https://cloud.ibm.com/user/notifications){: external}.
+1. **{{site.data.keyword.cloud_notm}} status page announcement**: For example: [End of support notices](https://cloud.ibm.com/status/announcement?query=End+of+Support+Notices){: external}.
+2. **Service release notes**: For example: {{site.data.keyword.databases-for-postgresql}} version 12 end of life on January 22, 2025
+3. **Email notification**: Email notifications are sent if your account notification settings are configured to include email addresses. The email contains a *Notifications* link that takes you to the **Notifications Management** page. For more information, see [Setting up distribution lists for {{site.data.keyword.cloud_notm}} notifications](/docs/support?topic=support-add-users-distribution-list){: external} and [Setting email preferences for notifications](https://cloud.ibm.com/user/notifications){: external}.
 
 Ensure that your account is configured to receive both platform and resource notifications:
 
@@ -144,7 +144,7 @@ Version   Status       Preferred
 ```
 {: pre}
 
-**On the {{site.data.keyword.databases-for}} API** the [`deployables` endpoint](/apidocs/cloud-databases-api/cloud-databases-api-v5#listdeployables){: external} returns all deployable services. Use the `version` parameter to return the version number.
+**On the {{site.data.keyword.databases-for}} API** the [`deployables` endpoint](/docs/apis/cloud-databases-api/cloud-databases-api-v5#listdeployables){: external} returns all deployable services. Use the `version` parameter to return the version number.
 
 ```sh
 GET /v5/ibm/deployables

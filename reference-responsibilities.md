@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: responsibilities, shared responsibilities, cloud databases
 
@@ -12,13 +12,13 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Shared responsibilities for {{site.data.keyword.databases-for}}
+# Shared responsibilities for Gen 2 {{site.data.keyword.databases-for}}
 {: #responsibilities-cloud-databases}
 
 [Gen 2]{: tag-purple}
 
 
-Learn which management responsibilities you have and which {{site.data.keyword.IBM_notm}} has when you use Gen 2 databases.
+Learn which responsibilities you and {{site.data.keyword.IBM_notm}} have for incident, change, and compliance management and disaster recovery of Gen 2 {{site.data.keyword.databases-for}}.
 {: shortdesc}
 
 Learn about the management responsibilities and terms and conditions that you have when you use {{site.data.keyword.cloud}} {{site.data.keyword.databases-for}}. For a high-level view of the service types in {{site.data.keyword.cloud_notm}} and the breakdown of responsibilities between the client and {{site.data.keyword.IBM_notm}} for each type, see [Shared responsibilities for {{site.data.keyword.cloud_notm}} offerings](/docs/overview?topic=overview-shared-responsibilities).

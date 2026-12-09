@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -16,7 +16,7 @@ keywords: migrating cloud-databases, data center cloud-databases
 
 [Gen 2]{: tag-purple}
 
-Learn how to migrate your resources when {{site.data.keyword.cloud}} closes older data centers and opens newer data centers and multizone regions.
+Learn how to migrate your {{site.data.keyword.databases-for}} resources when {{site.data.keyword.cloud_notm}} closes older data centers and opens newer data centers and multizone regions.
 {: shortdesc}
 
 {{site.data.keyword.cloud}}'s investments in data center infrastructure include rolling out newer data centers and multizone regions (MZRs) and closing older data centers that are unsuitable for upgrading.

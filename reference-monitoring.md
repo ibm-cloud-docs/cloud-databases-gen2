@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: monitoring
 
@@ -11,16 +11,16 @@ subcollection: cloud-databases-gen 2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Monitoring integration
+# Monitoring {{site.data.keyword.databases-for}} Gen 2 with Platform Metrics
 {: #monitoring}
 
 [Gen 2]{: tag-purple}
 
 
-Monitor the health and resource usage of Gen 2 database instances by enabling Platform Metrics and viewing the available metrics.
+Monitor the health and resource usage of Gen 2 {{site.data.keyword.databases-for}} instances by enabling Platform Metrics and viewing the metrics for each database service.
 {: shortdesc}
 
-Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flow to. For more information, see [IBM Cloud Metrics Routing](https://cloud.ibm.com/docs/metrics-router){: external}.
+Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flow to. For more information, see [IBM Cloud Metrics Routing](/docs/metrics-router){: external}.
 You can then access your monitoring dashboard for each region from the {{site.data.keyword.monitoringfull_notm}} area in the [Cloud console](https://cloud.ibm.com/){: external} (under Observability).
 
 {{site.data.keyword.monitoringfull_notm}} is available for instances in every region. Instances in multizone regions (MZRs) - `eu-gb`, `eu-de`, `us-east`, `us-south`, `jp-tok`, `au-syd` - have their metrics in the same region.
@@ -46,7 +46,7 @@ Use this metric to track historical CPU allocation over time, which helps you de
 
 The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 cores' worth of CPU seconds out of your available 8 cores.
 
-The title of this metric specifies "data only available with dedicated cores," which is an anachronism. This panel now displays information about instances using the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model; however, it will not display information about any instances on the legacy hosting model once referred to as "dedicated cores." The hosting model transition deprecated dedicated cores, so no instances use the legacy hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#cpu-used-per-member-all-instance-types).
+The title of this metric specifies "data only available with dedicated cores," which is an anachronism. This panel now displays information about instances using the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model; however, it will not display information about any instances on the legacy hosting model once referred to as "dedicated cores." The hosting model transition deprecated dedicated cores, so no instances use the legacy hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#sysdig-monitor-dashboards-cpu-used-per-member-all).
 {: note}
 
 ### CPU used per member (all instance types)
@@ -1076,7 +1076,7 @@ How much WAL log file uses, in bytes
 | [MySQL The rate of times that a request for a table lock could not be granted immediately and a wait was needed](#ibm_databases_for_mysql_table_locks_waited_rate) |
 | [MySQL The rate of times that the log buffer was too small and a wait was required for it to be flushed before continuing](#ibm_databases_for_mysql_innodb_log_waits_rate) |
 | [MySQL The rate of total command statements executed](#ibm_databases_for_mysql_commands_total_rate) |
-| [MySQL Total disk space for an instance](#ibm_databases_for_mysql_disk_total_bytes) |
+| MySQL Total disk space for an instance |
 | [MySQL Used CPU for an instance](#ibm_databases_for_mysql_cpu_used_percent) |
 | [MySQL Used disk space for an instance](#ibm_databases_for_mysql_disk_used_bytes) |
 {: caption="Metrics available by plan names" caption-side="top"}
@@ -1921,7 +1921,7 @@ Higher number of client connections can impact performance of the Redis instance
 #### Redis rejected connections
 {: #ibm_databases_for_redis_rejected_connections}
 
-Number of connections rejected because of maxclients limit. Read more about [Managing connections](https://cloud.ibm.com/docs/databases-for-redis?topic=databases-for-redis-managing-redis-connections){: external}.
+Number of connections rejected because of maxclients limit. Read more about [Managing connections](/docs/databases-for-redis?topic=databases-for-redis-managing-redis-connections){: external}.
 
 | Metadata | Description |
 |----------|-------------|
@@ -1960,7 +1960,7 @@ Total number of commands processed by the server. Note: This is an incremental n
 #### Redis AOF current file size
 {: #ibm_databases_for_redis_aof_current_size}
 
-Shows the AOF current file size.
+Shows the current size of the append-only file (AOF) that Redis uses for persistence.
 
 | Metadata | Description |
 |----------|-------------|

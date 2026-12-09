@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: guidance, recommendations, best practices, initial steps, setup
 
@@ -11,13 +11,13 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Getting to production for {{site.data.keyword.databases-for}}
+# Getting to production with Gen 2 {{site.data.keyword.databases-for}}
 {: #getting-to-production}
 
 [Gen 2]{: tag-purple}
 
 
-Use a checklist to prepare your Gen 2 database instance for production, from data modeling and encryption keys to notifications.
+Use a checklist to prepare your Gen 2 {{site.data.keyword.databases-for}} instance on {{site.data.keyword.cloud_notm}} for production, from data modeling and encryption keys to notifications.
 {: shortdesc}
 
 ## Prework
@@ -27,7 +27,7 @@ Use a checklist to prepare your Gen 2 database instance for production, from dat
 - [ ] Determine the best method for your initial setup, including [Terraform, API, CLI, or UI methods](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-gen2-offerings).
 - [ ] Determine the [compute profile](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui), selecting from available isolated configurations that define performance characteristics and resource allocation.
 - [ ] To manage your database's encryption key for data-at-rest, you must [Bring your own encryption key (BYOK)](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect) when creating your database. This setup cannot be changed after your instance is provisioned.
-- [ ] Make sure that [IAM access policies and resource groups]( /docs/iam?topic=iam-access-getstarted) are set up correctly for your business protocols.
+- [ ] Make sure that [IAM access policies and resource groups](/docs/iam?topic=iam-access-getstarted) are set up correctly for your business protocols.
 - [ ] Understand your database's high availability model. This is covered in the "High-Availability" section of each database's documentation.
 - [ ] To ensure you receive messages, enroll in [IBM Cloud notifications](/docs/support?topic=support-email-prefs){: external}, specifically the "Resource Activity" notification. We directly notify you when your database version is approaching end of life. In addition, you can bookmark our [Database version lifecycle policy](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy), which is kept up to date with end of life dates and resources for all databases.
 
@@ -40,7 +40,7 @@ Use a checklist to prepare your Gen 2 database instance for production, from dat
 - [ ] Add users. See the related documentation for your {{site.data.keyword.databases-for}} instance.
 - [ ] Create the `manager` service-credential. You can rotate the `manager` service-credential passwords either directly via the database or via the user management API.
 - [ ] Set up monitoring with {{site.data.keyword.monitoringfull}}, {{site.data.keyword.atracker_full}}, and {{site.data.keyword.logs_full}}. At minimum, set alerts on:
-   * [{{site.data.keyword.monitoringlong_notm}}](/docs/monitoring) - when disk usage is greater than 80% of provisioned capacity. We also encourage you to use, understand, and alert on all provided metrics, such as disk I/O or CPU usage.
+   * [{{site.data.keyword.monitoringlong_notm}}](/docs/monitoring) - when disk usage is greater than 80% of provisioned capacity. We also encourage you to use, understand, and alert on all provided metrics, such as disk I/O or CPU usage. 
    * [{{site.data.keyword.atracker_full_notm}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-at_events) audit events for control plane actions, such as failed backups, IP allowlist updates, and auto scaling.
    * [{{site.data.keyword.logs_full_notm}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-logging) - any particular database-specific logs you want to be notified about, such as slow query logs.
    * If available, turn on granular in-database auditing (only available for {{site.data.keyword.databases-for-postgresql}} and {{site.data.keyword.databases-for-mongodb}} Enterprise Edition).

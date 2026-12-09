@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: maintenance window, maintenance start time, scheduled maintenance, emergency maintenance, postgresql maintenance window, mongodb maintenance window
 
@@ -12,12 +12,12 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Customer-defined maintenance windows
+# Customer-defined maintenance windows for {{site.data.keyword.databases-for}}
 {: #maintenance-windows}
 
 [Gen 2]{: tag-purple}
 
-Set the days and start time of the maintenance window for your Gen 2 database deployment.
+Set the days and start time of maintenance for your Gen 2 {{site.data.keyword.databases-for}} deployment, and learn what it includes and how emergency maintenance works.
 {: shortdesc}
 
 Set the days and start time for maintenance on your deployment. {{site.data.keyword.databases-for}} controls the duration of the maintenance window, and all maintenance work is completed or stopped within 4 hours of your scheduled start time.
@@ -266,7 +266,7 @@ resource "ibm_database" "cmw_test" {
 
 When maintenance is pending for your deployment, you receive an {{site.data.keyword.at_full_notm}} event at least 2 hours before your maintenance activity starts. 
 
-{{site.data.keyword.at_full_notm}} events are also triggeered as a result of any service instance update due to a successful maintenance window. Check out the full list of Database [{{site.data.keyword.at_short}} events](/docs/cloud-databases?topic=cloud-databases-activity-tracker).
+{{site.data.keyword.at_full_notm}} events are also triggeered as a result of any service instance update due to a successful maintenance window. Check out the full list of Database [{{site.data.keyword.at_short}} events](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-at_events).
 
 ## Incomplete maintenance
 {: #maintenance-windows-incomplete}

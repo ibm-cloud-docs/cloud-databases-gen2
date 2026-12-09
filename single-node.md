@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: single-node, single node, beta, availability, regions, postgresql, mongodb
 
@@ -12,7 +12,7 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Single-node deployments (Beta)
+# Single-node {{site.data.keyword.databases-for}} deployments on {{site.data.keyword.cloud_notm}} (Beta)
 {: #single-node}
 
 [Gen 2]{: tag-purple}
@@ -20,7 +20,7 @@ subcollection: cloud-databases-gen2
 Single-node deployments are in Beta and are available for select databases in select regions.
 {: beta}
 
-Provision a single-node Gen 2 database for development, testing, and proof-of-concept workloads.
+Provision a single-node Gen 2 database for development, testing, and proof-of-concept workloads, and review the beta availability, regions, and limitations.
 {: shortdesc}
 
 Single-node deployments provision one database member instead of the default two or three-member high-availability configuration. They are intended for development, testing, and proof-of-concept workloads.

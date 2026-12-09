@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: iam, access management, roles, actions, cloud databases
 
@@ -18,7 +18,7 @@ subcollection: cloud-databases-gen2
 [Gen 2]{: tag-purple}
 
 
-Control user access to Gen 2 database instances by using {{site.data.keyword.iamlong_notm}} (IAM) roles and the actions that each role allows.
+Control user access to Gen 2 {{site.data.keyword.databases-for}} instances with IAM roles and the actions that each role allows, including independent backup permissions.
 {: shortdesc}
 
 Management access to {{site.data.keyword.databases-for}} service instances for users in your account is controlled by [{{site.data.keyword.iamlong}}(IAM)](/docs/iam?topic=iam-access-getstarted).

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: postgresql, databases, gen 2, postgresql connection strings, postgresql connection ibm application
 
@@ -13,12 +13,12 @@ subcollection: cloud-databases-gen2
 {{site.data.keyword.attribute-definition-list}}
 
 
-# Using private endpoints
+# Connecting to {{site.data.keyword.databases-for}} with private endpoints
 {: #private-endpoints-gen2}
 
 [Gen 2]{: tag-purple}
 
-Connect to Gen 2 database instances over private networks by using Virtual Private Endpoints (VPEs) in your VPC.
+Connect privately to Gen 2 {{site.data.keyword.databases-for}} by using Virtual Private Endpoints (VPEs) in your {{site.data.keyword.cloud_notm}} VPC through a VSI, VPN, or on-premises gateway.
 {: shortdesc}
 
 Gen 2 {{site.data.keyword.databases-for}} enable a secure by default approach using private connections enabled by Virtual Private Endpoints (VPE).

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: logging
 
@@ -12,13 +12,13 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Logging for Gen 2
+# Viewing platform logs for Gen 2 {{site.data.keyword.databases-for}}
 {: #logging}
 
 [Gen 2]{: tag-purple}
 
 
-View the platform logs that Gen 2 database instances generate to investigate abnormal activity and troubleshoot problems.
+View the platform logs that Gen 2 {{site.data.keyword.databases-for}} instances generate to investigate abnormal activity and troubleshoot problems, and review the log fields.
 {: shortdesc}
 
 {{site.data.keyword.cloud}} services, such as {{site.data.keyword.databases-for}}, generate platform logs that you can use to investigate abnormal activity and critical actions in your account, and troubleshoot problems.
@@ -122,7 +122,7 @@ For more information about launching the {{site.data.keyword.logs_full_notm}} UI
 
 
 
-For information about fields included in every platform log, see [Fields for platform logs](/docs/logs-router?topic=logs-router-about-platform-logs#platform_reqd).
+For information about fields included in every platform log, see [Fields for platform logs](/docs/logs-router?topic=logs-router-about-platform-logs#about-platform-logs-2).
 
 
 

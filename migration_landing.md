@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,18 +12,19 @@ keywords: migration, gen1 to gen2, classic infrastructure, vpc
 {{site.data.keyword.attribute-definition-list}}
 
 # Migrating {{site.data.keyword.databases-for}} from Gen 1 to Gen 2
+{: #migrating-cloud-databases-from-gen-1-to-gen-2}
 
 [Gen 2]{: tag-purple}
 
-This tutorial shows you how to migrate your {{site.data.keyword.databases-for}} deployment from Gen 1 on Classic infrastructure to Gen 2 on VPC.
+Select the migration guide for your database service to move a {{site.data.keyword.databases-for}} deployment from Gen 1 on Classic infrastructure to Gen 2 on VPC.
 {: shortdesc}
 
-Use this tutorial to choose a migration path, prepare your network, and complete your migration.
+Use the guide for your service to choose a migration path, prepare your network, and complete your migration.
 
 Migration from Gen 1 to Gen 2 changes the networking model for your deployment. Gen 2 deployments support private endpoints only.
 {: important}
 
-Choose your desired {{site.data.keyword.databases-for}} service to migrate.
+Select the migration guide for the {{site.data.keyword.databases-for}} service that you want to migrate:
 
 - [{{site.data.keyword.databases-for-postgresql}}](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-migrating-postgresql-gen1-to-gen2)
 - [{{site.data.keyword.databases-for-mongodb}}](/docs/databases-for-mongodb-gen2?topic=databases-for-mongodb-gen2-migrating-mongodb-standard-gen1-to-gen2)
