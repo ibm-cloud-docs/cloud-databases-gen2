@@ -44,7 +44,7 @@ When you provision a {{site.data.keyword.databases-for}} instance, you can choos
 | {{site.data.keyword.messages-for-rabbitmq}} | {{site.data.keyword.databases-for}} major versions are the first number in a `major.x.patch` version number. Minor versions are patched within the major version. | None announced | v4 | Automatically upgraded in place to next major version. |
 {: caption="Major versions for {{site.data.keyword.databases-for}} Gen 2" caption-side="top"}
 
-[^tabletext4]: This column describes the actions that will be taken by the {{site.data.keyword.cloud}} team on database instances that have not been upgraded to a new version prior to the version end-of-life (EOL) date. For more information, see [End-of-life procedure](#version-EOL).
+[^tabletext4]: This column describes the actions that the {{site.data.keyword.cloud_notm}} team takes on database instances that have not been upgraded to a new version prior to the version end-of-life (EOL) date. For more information, see [End-of-life procedure](#version-EOL).
 
 ### End-of-life procedure
 {: #version-EOL}
@@ -62,13 +62,13 @@ Forced automatic upgrade to the next supported version after end of life
     * Applications can experience downtime.
     * Applications can stop working if they have any incompatibilities with the new database version.
     * You cannot control the timing of the forced upgrade of your instances.
-    * There is no rollback process for forced upgrades.
+    * No rollback process exists for forced upgrades.
     * Therefore, upgrade {{site.data.keyword.databases-for}} instances to the latest version available as soon as possible after that version is made available.
 
 ## Subscribe for version updates
 {: #version-updates-subscribe}
 
-Availability of a new major database version in {{site.data.keyword.cloud_notm}} is communicated via the release notes and [{{site.data.keyword.cloud_notm}} status page](https://cloud.ibm.com/status){: external}. Set up {{site.data.keyword.cloud_notm}} status notifications, as described in the [documentation](/docs/cloud-databases?topic=cloud-databases-getting-started-cdb-setup-notifs), in order to receive a notification when new release notes are published.
+Availability of a new major database version in {{site.data.keyword.cloud_notm}} is communicated through the release notes and [{{site.data.keyword.cloud_notm}} status page](https://cloud.ibm.com/status){: external}. Set up {{site.data.keyword.cloud_notm}} status notifications, as described in the [documentation](/docs/cloud-databases?topic=cloud-databases-getting-started-cdb-setup-notifs), to receive a notification when new release notes are published.
 
 ## Major version end-of-life procedures
 {: #version-deprecation}
@@ -80,7 +80,7 @@ End-of-life dates for major database versions in {{site.data.keyword.databases-f
 
 The frequency of major releases and maintenance lifecycle policies vary across the databases offered in the {{site.data.keyword.cloud_notm}} portfolio. As a result, the time between the general availability of a major database version in {{site.data.keyword.cloud_notm}} and its end-of-life date varies by database and release.
 
-When the end-of-life date for a major version is determined, {{site.data.keyword.cloud_notm}} publishes a notification on the status announcements page. After receiving the notification, we strongly recommend that you begin upgrading your instances to the latest supported major version before the end-of-life date.
+When the end-of-life date for a major version is determined, {{site.data.keyword.cloud_notm}} publishes a notification on the status announcements page. After you receive the notification, begin upgrading your instances to the latest supported major version before the end-of-life date.
 
 At the end-of-life date, any database instances that are still running a deprecated major version are handled according to the procedure described in the End-of-life procedure column in Table 1. If the end-of-life procedure includes creating a backup of an instance, the backup remains available for 30 days. During this period, you can restore the backup to a new instance running a supported version. After 30 days, the backup is deleted.
 
@@ -109,17 +109,17 @@ End-of-life procedures and related actions might take several days to complete a
 ## Major versioning end-of-life notification
 {: #-major-version-eol}
 
-The amount of advance notice provided for the end-of-life date of a major database version depends on how much advance notice the associated open-source community or vendor provides before ending maintenance of that version.
+The advance notice for the end-of-life date of a major database version depends on the notice that the open-source community or vendor gives before it ends maintenance of that version.
 
 When the open-source community or vendor announces an end-of-maintenance date in advance, notifications about the upcoming end-of-life date might be provided through the following channels:
 
 1. **{{site.data.keyword.cloud_notm}} status page announcement**: For example: [End of support notices](https://cloud.ibm.com/status/announcement?query=End+of+Support+Notices){: external}.
 2. **Service release notes**: For example: {{site.data.keyword.databases-for-postgresql}} version 12 end of life on January 22, 2025
-3. **Email notification**: Email notifications are sent if your account notification settings are configured to include email addresses. The email contains a *Notifications* link that takes you to the **Notifications Management** page. For more information, see [Setting up distribution lists for {{site.data.keyword.cloud_notm}} notifications](/docs/support?topic=support-add-users-distribution-list){: external} and [Setting email preferences for notifications](https://cloud.ibm.com/user/notifications){: external}.
+3. **Email notification**: Email notifications are sent if your account notification settings are configured to include email addresses. The email contains a *Notifications* link that takes you to the **Notifications Management** page. For more information, see [Setting up distribution lists for {{site.data.keyword.cloud_notm}} notifications](/docs/support?topic=support-add-users-distribution-list) and [Setting email preferences for notifications](https://cloud.ibm.com/user/notifications){: external}.
 
 Ensure that your account is configured to receive both platform and resource notifications:
 
-* Enable the **Major and minor** toggle under **Platform tab** > Announcements > Major and minor**. 
+* Enable the **Major and minor** toggle under **Platform tab** > Announcements > Major and minor**.
 * Enable **Service updates** under the **Resource tab > Resource activity > Service updates**.
 
 You can also check the version status of all your {{site.data.keyword.databases-for}} instances programmatically by using the CLI or API. For more information, see [Programmatic methods for checking version status](#-major-version-eol-check-version-status).

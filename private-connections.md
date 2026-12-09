@@ -26,16 +26,16 @@ Gen 2 {{site.data.keyword.databases-for}} enable a secure by default approach us
 
 Private endpoints also provide greater control over network traffic to your databases for better visibility and enable you to demonstrate adherence to compliance and regulatory requirements. 
 
-This document covers all of the Gen 2 {{site.data.keyword.databases-for}}: {{site.data.keyword.databases-for-postgresql}} and {{site.data.keyword.databases-for-mongodb}}. Setting up Virtual Private Endpoints will incur costs and network transfer charges apply to {{site.data.keyword.cloud_notm}} VPC services using private endpoints. Charges are based on the volume of data transferred and follow a tiered pricing model. Use the [Cost estimator](https://cloud.ibm.com/estimator){: external} to calculate an estimate based on your projected usage.
+This document covers all of the Gen 2 {{site.data.keyword.databases-for}}: {{site.data.keyword.databases-for-postgresql}} and {{site.data.keyword.databases-for-mongodb}}. Setting up Virtual Private Endpoints incurs costs, and network transfer charges apply to {{site.data.keyword.cloud_notm}} VPC services using private endpoints. Charges are based on the volume of data transferred and follow a tiered pricing model. Use the [Cost estimator](https://cloud.ibm.com/estimator){: external} to calculate an estimate based on your projected usage.
 {: note}
 
-## Options to connect to your VPC instance via private endpoints
+## Options to connect to your VPC instance through private endpoints
 {: #methods-privateendpoints}
 
-You can access your instance from your local device or non-VPC client via private endpoints. Connect to VPE for VPC to provide a secure connectivity to services and instances originating from your VPC network. The instructions to connect to your Gen 2 (VPC) instance depend on where you're connecting from and where your application is running.
+You can access your instance from your local device or non-VPC client through private endpoints. VPE for VPC provides secure connectivity to services and instances from your VPC network. The instructions to connect to your Gen 2 (VPC) instance depend on where you're connecting from and where your application is running.
 
-1. VPE via VSI - This method uses a Virtual Server Instance (VSI) that resides in your Virtual Private Cloud (VPC) and leverages the Virtual Private Endpoint (VPE) to provide secure, private connectivity between resources within the VPC and external {{site.data.keyword.cloud_notm}} services.
-1. Use VPN connection established through a VPE (Client to Site). The VPN lets you connect and manage from a local laptop or client via the VPC/VPE. For more information, see [Client to Site](/docs/vpc?topic=vpc-vpn-client-to-site-overview).
+1. VPE through a VSI. This method uses a Virtual Server Instance (VSI) in your Virtual Private Cloud (VPC) and a Virtual Private Endpoint (VPE). Together they provide secure, private connectivity between resources in the VPC and external {{site.data.keyword.cloud_notm}} services.
+1. Use VPN connection established through a VPE (Client to Site). The VPN lets you connect and manage from a local laptop or client through the VPC and VPE. For more information, see [Client to Site](/docs/vpc?topic=vpc-vpn-client-to-site-overview).
 1. Use a VPC/VPN gateway for secure and private on-premises access to cloud resources. For more information, see [Site to Site](/docs/solution-tutorials?topic=solution-tutorials-vpc-site2site-vpn).
 
 ## Establishing Virtual Private Endpoints through a VSI
@@ -86,7 +86,7 @@ Use {{site.data.keyword.cloud_notm}} CLI or UI to create a service key for the d
 ### Step 6: Connect to your database with private endpoints
 {: #howto-privateendpoints-vsi6}
 
-Install and verify the required database client, and connect to the database using the connection details from the service key. This command will vary depending on the database. The instructions required per database are listed in the table below.
+Install and verify the required database client, and connect to the database using the connection details from the service key. This command varies depending on the database. The instructions required per database are listed in the following table.
 
 | Service | Client tool | Sample command |
 | --- | --- | --- |
@@ -132,7 +132,7 @@ To connect to your database from your local machine, use SSH port forwarding (an
 ## Establishing Virtual Private Endpoints using a VPN connection
 {: #howto-privateendpoints-vpn}
 
-Use a VPN to connect to a VPC and access a VPE. The VPN lets you connect and manage your instance from a local laptop or client via the virtual private endpoint in your VPC.
+Use a VPN to connect to a VPC and access a VPE. The VPN lets you connect and manage your instance from a local laptop or client through the virtual private endpoint in your VPC.
 
 ### Step 1: Create a VPC
 {: #howto-privateendpoints-vpn1}

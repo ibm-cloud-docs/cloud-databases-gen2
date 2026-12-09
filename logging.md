@@ -27,7 +27,7 @@ You can use **{{site.data.keyword.logs_routing_full}}**, a platform service, to 
 
 You can use **{{site.data.keyword.logs_full}}** to visualize and alert on platform logs that are generated in your account and routed by {{site.data.keyword.logs_routing_full_notm}} to an {{site.data.keyword.logs_full_notm}} instance.
 
-Platform logs for Gen 2 instances differ from Gen 1. {{site.data.keyword.databases-for}} Gen 2 logs have been expanded to include more database process level logs, some non-database related logs have been removed. As a result, log content may not match exactly between generations.
+Platform logs for Gen 2 instances differ from Gen 1. {{site.data.keyword.databases-for}} Gen 2 logs include more database process-level logs, and some non-database logs are removed. As a result, log content can differ between generations.
 {: note}
 
 ## Locations where platform logs are generated
@@ -79,7 +79,7 @@ Platform logs for Gen 2 instances differ from Gen 1. {{site.data.keyword.databas
 
 {{site.data.keyword.databases-for}} generates platform logs for the severity types debug, error, info, warning, and critical.
 
-Platform logs from your database instances can be routed to any region supported as per the table above. Logs from Chennai (`in-che`) is routed to Tokyo (`jp-tok`) and Paris (`eu-par01`) is routed to Frankfurt (`eu-de`).
+Platform logs from your database instances can be routed to any region that is listed in [Locations where logs are sent by Logs Routing](#lr-locations). Logs from Chennai (`in-che`) are routed to Tokyo (`jp-tok`), and logs from Paris (`eu-par01`) are routed to Frankfurt (`eu-de`).
 
 
 
@@ -108,7 +108,7 @@ Create {{site.data.keyword.logs_full_notm}} and configure routing by setting the
 
 
 
-Users can visit the {{site.data.keyword.databases-for}} instance. Click on _Overview_ and scroll to the _Observability_ section. Click on *{{site.data.keyword.logs_full_notm}}* to view your logging instances. Click on _Dashboard_ to access the logs.
+To view the logs, go to your {{site.data.keyword.databases-for}} instance. Click **Overview**, and scroll to the **Observability** section. Click **{{site.data.keyword.logs_full_notm}}** to view your logging instances, and then click **Dashboard** to access the logs.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the Observability page
 {: #log-launch-standalone}
@@ -154,6 +154,6 @@ For information about fields included in every platform log, see [Fields for pla
 
 
 
-In the {{site.data.keyword.logs_full_notm}} Dashboard, users can filter based on _Application_, _Subsystem_, _Severity_  to find logs specific to an instance. Users can also create a custom dashboard, view logs or write a query to search for a log data. example label.region:"us-south"
+In the {{site.data.keyword.logs_full_notm}} Dashboard, you can filter by **Application**, **Subsystem**, or **Severity** to find logs for an instance. You can also create a custom dashboard, view logs, or write a query to search the log data. For example, `label.region:"us-south"`.
 
 They can also create _alerts_ in the {{site.data.keyword.logs_full_notm}}.

@@ -23,7 +23,7 @@ Independent backups are currently available only for {{site.data.keyword.databas
 Understand independent backups, which are separate service instances that keep your Gen 2 {{site.data.keyword.databases-for}} backup data after the source database is deleted.
 {: shortdesc}
 
-Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle, allowing you to retain backup data even after the source database instance is deleted. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#independent-backups-billing).
+Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle. You can retain backup data even after you delete the source database instance. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#independent-backups-billing).
 
 ## What are independent backups?
 {: #what-are-independent-backups}
@@ -35,7 +35,7 @@ Independent backups are backup instances that operate independently from your da
 - Billing and resource tracking
 - Access control and permissions
 
-This architecture provides greater flexibility in managing your backup data, enabling use cases such as long-term data retention, compliance requirements, and disaster recovery scenarios where the source database may no longer exist.
+This architecture provides greater flexibility in managing your backup data, enabling use cases such as long-term data retention, compliance requirements, and disaster recovery scenarios where the source database no longer exists.
 
 ## Key differences from coupled backups
 {: #independent-vs-coupled}
@@ -106,9 +106,14 @@ For more information, see [Service-to-service authorization](/docs/cloud-databas
 
 You can access independent backups in multiple locations:
 
-- **Instance UI**: Go to your database instance's Dashboard and see the **Backups and restore** tab.
-- **Database Hub**: View all backups across your account in a centralized location.
-- **Resource List**: Independent backups appear as separate service instances.
+Instance UI
+:   Go to your database instance's Dashboard and see the **Backups and restore** tab.
+
+Database Hub
+:   View all backups across your account in a centralized location.
+
+Resource List
+:   Independent backups appear as separate service instances.
 
 Gen 2 {{site.data.keyword.databases-for}} backups can only be restored within the same region where they were created.
 {: note}
@@ -150,7 +155,7 @@ The backup types can be either _On-demand_ or _Automatic_. Each backup is listed
 
 Click the backup to reveal information for that specific backup, including its full ID and CRN. A **Restore** button or a pre-formatted CLI command is there for restore options.
 
-During the 30-day transition period for PostgreSQL, MongoDB, Elasticsearch,  and Redis, you may see both coupled and independent backups in this view. Coupled backups will be automatically deleted after 30 days.
+During the 30-day transition period for PostgreSQL, MongoDB, Elasticsearch,  and Redis, you can see both coupled and independent backups in this view. The service automatically deletes coupled backups after 30 days.
 {: note}
 
 ## Managing independent backups
@@ -258,7 +263,7 @@ If you plan to make major changes to your instance, like scaling or removing dat
 
 To create a manual backup in the UI, go to the **Backups and restore** tab of your instance then click **Create backup**. A message is displayed that a backup is in progress, and an on-demand backup is added to the list of available backups.
 
-Once the backup provisioning is completed, you can see the details of the backup like the Backup CRN, associated database instance and its version, region, status and size.
+Once the backup provisioning is completed, you can see the details of the backup like the Backup CRN, associated database instance and its version, region, status and storage used.
 
 ### Creating an independent backup by using the CLI
 {: #creating-independent-backup-cli}
@@ -298,7 +303,7 @@ ibmcloud resource service-instance-create \
 ```
 {: pre}
 
-After provisioning completes, you can view backup details, such as the associated database instance and version, region, status, and size, in the **Resource Controller extensions** field of the backup instance.
+After provisioning completes, you can view backup details, such as the associated database instance and version, region, status, and storage used, in the **Resource Controller extensions** field of the backup instance.
 
 Following is an example of the output of the command:
 
@@ -374,7 +379,7 @@ Independent backups can be restored to a new database instance even if the sourc
 
 Backups are restored to a new instance. After the new instance finishes provisioning, your data in the backup file is restored into the new instance.
 
-By default, the new instance is auto-sized to the default disk size and same host size as the source instance at the time of the backup from which you are restoring. To adjust the resources that are allocated to the new instance, use the optional fields in the UI, CLI, or API to resize the new instance. Be sure to allocate enough for your data and workload; if the instance is not given enough resources or the backup contains more storage than the default disk size and a disk size is not specified, the restore fails.
+By default, the new instance is provisioned with the default disk capacity and the same host profile as the source instance at the time of the backup from which you are restoring. To adjust the resources that are allocated to the new instance, use the optional fields in the UI, CLI, or API to resize the new instance. Allocate enough resources for your data and workload. The restore fails if the instance does not have enough resources, or if the backup contains more storage than the default disk capacity and you do not specify a disk capacity.
 
 Do not delete the backup while the backup is restoring. Before you delete the backup, wait until the new instance is provisioned and the backup is restored. Deleting the database instance also deletes its backups by default.
 {: tip}
@@ -433,8 +438,8 @@ To restore a backup to a new service instance:
 2. Click **Restore**.
 3. On the **Provisioning** page, select from some available options.
     - You provide the name of the new service instance.
-    - You can choose the initial resource allocation, or expand the resources on the new instance. Note that if you decrease your resource amount, it may lead to provision failure or your database not functioning properly.
-4. Click **Restore backup**. A "restore from backup started" message appears. Clicking **Your new instance is available now** takes you to your _Resources List_.
+    - You can choose the initial resource allocation, or expand the resources on the new instance. If you decrease your resource amount, provisioning can fail or your database might not function properly.
+4. Click **Restore backup**. The message `restore from backup started` appears. Clicking **Your new instance is available now** takes you to your _Resources List_.
 
 #### Restoring a backup in the CLI
 {: #independent-restore-backup-cli}
@@ -459,7 +464,7 @@ ibmcloud resource service-instance-create mysql-restore-abc databases-for-mysql 
 * The `REGION` is where you want the new instance to be located, which can be a different region from the source instance.
 * The `BACKUP_CRN` is the CRN of the backup that you want to restore.
 
-The previous command will restore a backup to a machine of the same configuration and on the same hosting model as your original deployment.
+The previous command restores a backup to a machine of the same configuration and on the same hosting model as your original deployment.
 
 
 
@@ -467,20 +472,20 @@ The previous command will restore a backup to a machine of the same configuratio
 {: #independent-restore-cli-optional}
 {: cli}
 
-Optional parameters are available through the CLI. Use them if you need to customize resources, change the hosting model, or use a Key Protect key for BYOK encryption on the new instance. See the following example:
+Optional parameters are available through the CLI. Use them if you need to customize resources, change the hosting model, or use a {{site.data.keyword.keymanagementserviceshort}} key for BYOK encryption on the new instance. See the following example:
 
 ```sh
 ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_ID gen2-PLAN_NAME REGION -p '{"restore_backup_id":"BACKUP_ID","key_protect_key":"KEY_PROTECT_KEY_CRN", "storage_gb":"DESIRED_DISK_IN_GB", "host_flavor": "HOST_FLAVOR_VALUE"}'
 ```
 {: pre}
 
-The `host_flavor` should be an appropriate-sized host. For more information, see [the list of available values](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui).
+Set `host_flavor` to a host profile that meets your data and workload needs. For more information, see [the list of available values](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui).
 {: note}
 
 A pre-formatted command for a specific backup is available in detailed view of the backup on the **Backups and restore** tab of your instance's dashboard.
 {: tip}
 
-By default, restoring from a backup provisions an instance with the preferred version of the database type, not the version of the instance you restore from. Gen 2 {{site.data.keyword.databases-for}} currently only support one version per database. Over time, new versions will be released, and when a new version becomes available, you can move to that version with a restore from a backup.
+By default, restoring from a backup provisions an instance with the preferred version of the database type, not the version of the instance you restore from. Gen 2 {{site.data.keyword.databases-for}} currently supports only one version per database. When a new version becomes available, you can move to that version by restoring from a backup.
 
 #### Restoring a backup through the API
 {: #independent-restore-backup-api}
@@ -513,22 +518,22 @@ The parameters `name`, `target`, `resource_group`, and `resource_plan_id` are al
 * The `target` is the region where you want the new instance to be located, which must be a Gen 2 region.
 * The `restore_backup_id` is the backup that you want to restore.
 
-The previous command will restore a backup to a machine of the same configuration and on the same hosting model as your original deployment.
+The previous command restores a backup to a machine of the same configuration and on the same hosting model as your original deployment.
 
 ##### Optional parameters in the API
 {: #independent-restore-api-optional}
 {: api}
 
-Optional parameters are available through the Resource Controller API. Use them if you need to customize resources, change the host size, deploy to a specific version, or use a Key Protect key for BYOK encryption on the new instance.
+Optional parameters are available through the Resource Controller API. Use them if you need to customize resources, change the host profile, deploy to a specific version, or use a {{site.data.keyword.keymanagementserviceshort}} key for BYOK encryption on the new instance.
 
 If you need to adjust resources, add any of the optional parameters `key_protect_key`, `storage_gb`, `host_flavor` or `version` and their preferred values to the body of the request.
 
 ### Backup encryption
 {: #independent-backup-encryption}
 
-Independent backups are encrypted at rest with the same encryption as the database instance. If you use Key Protect to manage your encryption for the database, your backups are encrypted with the same key. For more information, see [Key Protect integration](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect).
+Independent backups are encrypted at rest with the same encryption as the database instance. If you use {{site.data.keyword.keymanagementserviceshort}} to manage your encryption for the database, your backups are encrypted with the same key. For more information, see [{{site.data.keyword.keymanagementserviceshort}} integration](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-key-protect).
 
-When you restore a backup that was encrypted with a Key Protect key, you can use the same key or a different key. If you use a different key, the new instance is encrypted with the new key.
+When you restore a backup that was encrypted with a {{site.data.keyword.keymanagementserviceshort}} key, you can use the same key or a different key. If you use a different key, the new instance is encrypted with the new key.
 
 
 
@@ -709,7 +714,7 @@ ibmcloud resource service-instance-delete e318275d-f860-4e4e-a63b-271fb4400c26 -
 ```
 {: pre}
 
-Backups use incremental infrastructure-level volume snapshots. As a result, deleting a backup can increase the size of the remaining backups.
+Backups use incremental infrastructure-level volume snapshots. As a result, deleting a backup can increase the storage that the remaining backups use.
 
 Deleting a backup is permanent and cannot be undone. Ensure you no longer need the backup data before deletion.
 {: important}
@@ -743,7 +748,7 @@ The transition from coupled backups to independent backups varies by database se
 
 The databases listed in the table are transitioning from coupled backups to independent backups in the specified regions.
 
-Independent backups will be enabled for applicable databases and regions in a phased approach.
+The service enables independent backups for applicable databases and regions in phases.
 
 During the 30-day transition period:
 
@@ -764,9 +769,14 @@ During the 30-day transition period:
 
 Independent backups are billed as separate service instances:
 
-- **Free allocation**: You receive free backup storage equal to the total provisioned disk size of your database deployment.
-- **Overage charges**: Usage beyond the free allocation is charged additionally.
-- **Billing visibility**: Backup costs appear as separate line items in your billing statement.
+Free allocation
+:   You receive free backup storage equal to the total provisioned disk capacity of your database deployment.
+
+Overage charges
+:   Usage beyond the free allocation is charged additionally.
+
+Billing visibility
+:   Backup costs appear as separate line items in your billing statement.
 
 The backup copies are fully billable and do not qualify for the free allocation.
   
@@ -777,9 +787,14 @@ For detailed pricing information, see [Pricing](/docs/cloud-databases-gen2?topic
 
 Independent backups maintain the same security standards as your database instances:
 
-- **Encryption at rest**: All backups are encrypted using either IBM-managed keys or your own keys via Key Protect.
-- **Encryption in transit**: Data is encrypted during backup creation and restore operations.
-- **Access control**: IAM policies control who can create, view, and restore backups. For more information, see [Independent backups IAM permissions](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-iam&interface=ui#independent-backups-iam).
+Encryption at rest
+:   All backups are encrypted using either IBM-managed keys or your own keys through {{site.data.keyword.keymanagementserviceshort}}.
+
+Encryption in transit
+:   Data is encrypted during backup creation and restore operations.
+
+Access control
+:   IAM policies control who can create, view, and restore backups. For more information, see [Independent backups IAM permissions](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-iam&interface=ui#independent-backups-iam).
 
 ## Limitations and restrictions
 {: #independent-backups-limitations}

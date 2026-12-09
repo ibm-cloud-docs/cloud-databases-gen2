@@ -21,11 +21,11 @@ subcollection: cloud-databases-gen2
 Use the {{site.data.keyword.cloud_notm}} Resource Controller CLI to create, update, and restore Gen 2 database instances, list backups, and manage users and IP addresses.
 {: shortdesc}
 
-To interact with {{site.data.keyword.databases-for}} on Gen 2 via the CLI you must utilize the IBM Cloud Resource Controller's CLI. For more info please see [General {{site.data.keyword.cloud}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
-The {{site.data.keyword.databases-for}} plugin supports only Gen 1 instances. For Gen 2 instances, use the Resource Controller CLI as documented in this topic.
+To manage {{site.data.keyword.databases-for}} on Gen 2 from the command line, use the {{site.data.keyword.cloud_notm}} Resource Controller CLI. For more information, see [General {{site.data.keyword.cloud_notm}} CLI (ibmcloud) commands](/docs/cli?topic=cli-ibmcloud_cli).
+The {{site.data.keyword.databases-for}} plug-in supports only Gen 1 instances. For Gen 2 instances, use the Resource Controller CLI as described in this topic.
 {: note}
 
-## Getting started - Create an instance
+## Creating an instance
 {: #ibmcloud-cdb-help-create}
 
 You can create an instance by using the following command:
@@ -78,14 +78,62 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
 ```
 {: pre}
 
-Full command for {{site.data.keyword.messagehub}}:
+
+
+Example of full command for {{site.data.keyword.databases-for-mysql}}:
 
 ```sh
 ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
    "dataservices":{
-      "kafka": {
-        "throughput_mb_s": 1000,
-        "storage_gb": 200
+      "mysql": {
+         "storage_gb": 10,
+         "members": 2,
+         "host_flavor": "b3c.8x32.encrypted",
+         "version": "NUMBER"
+      },
+      "encryption": {
+         "disk": "crn:v1..."
+      },
+      "$schema": {
+         "version": "1.0.0"
+      }
+   }
+}'
+```
+{: pre}
+
+Example of full command for {{site.data.keyword.databases-for-redis}}:
+
+```sh
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
+   "dataservices":{
+      "redis": {
+         "storage_gb": 10,
+         "members": 2,
+         "host_flavor": "b3c.8x32.encrypted",
+         "version": "NUMBER"
+      },
+      "encryption": {
+         "disk": "crn:v1..."
+      },
+      "$schema": {
+         "version": "1.0.0"
+      }
+   }
+}'
+```
+{: pre}
+
+Example of full command for {{site.data.keyword.databases-for-elasticsearch}}:
+
+```sh
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
+   "dataservices":{
+      "elasticsearch": {
+         "storage_gb": 10,
+         "members": 2,
+         "host_flavor": "b3c.8x32.encrypted",
+         "version": "NUMBER"
       },
       "encryption": {
          "disk": "crn:v1..."
@@ -101,17 +149,17 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
 ## Getting information about your instance
 {: #ibmcloud-cdb-getting-info}
 
-You can get instance information using the following command:
+To get instance information, run the following command:
 
 ```sh
 ibmcloud resource service-instance INSTANCE_NAME -o JSON
 ```
 {: pre}
 
-## Update your instance
+## Updating your instance
 {: #ibmcloud-cdb-update-instance}
 
-To update your instance (this includes operations, such as scaling and modifying other parts of your service), use the following command:
+To update your instance, such as to scale it or to change other settings, run the following command:
 
 ```sh
 ibmcloud resource service-instance-update INSTANCE_NAME -p '{"FIELDS_TO_UPDATE"}'
@@ -124,10 +172,10 @@ Example of full updates for {{site.data.keyword.databases-for-postgresql}}:
 ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    "dataservices":{
       "postgresql": {
-         "storage_gb": 10, <------ Change to the value you desire
-         "members": 2, <------ Change to the value you desire
-         "host_flavor": "b3c.8x32.encrypted" <------ Change to the value you desire
-      },
+         "storage_gb": 10, <------ Change to your preferred value
+         "members": 2, <------ Change to your preferred value
+         "host_flavor": "b3c.8x32.encrypted" <------ Change to your preferred value
+      }
    }
 }'
 ```
@@ -139,29 +187,60 @@ Example of full updates for {{site.data.keyword.databases-for-mongodb}}:
 ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    "dataservices":{
       "mongodb": {
-         "storage_gb": 10, <------ Change to the value you desire
-         "host_flavor": "b3c.8x32.encrypted" <------ Change to the value you desire
-      },
+         "storage_gb": 10, <------ Change to your preferred value
+         "host_flavor": "b3c.8x32.encrypted" <------ Change to your preferred value
+      }
    }
 }'
 ```
 {: pre}
 
-Example of full updates for {{site.data.keyword.messagehub}}:
+Example of full updates for {{site.data.keyword.databases-for-mysql}}:
 
 ```sh
 ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    "dataservices":{
-      "kafka": {
-         "throughput_mb_s": 1000, <------ Change to the value you desire
-         "storage_gb": 200 <------ Change to the value you desire
-      },
+      "mysql": {
+         "storage_gb": 10, <------ Change to your preferred value
+         "members": 2, <------ Change to your preferred value
+         "host_flavor": "b3c.8x32.encrypted" <------ Change to your preferred value
+      }
    }
 }'
 ```
 {: pre}
 
-## Restore an {{site.data.keyword.databases-for-postgresql}} or {{site.data.keyword.databases-for-mongodb}} instance
+Example of full updates for {{site.data.keyword.databases-for-redis}}:
+
+```sh
+ibmcloud resource service-instance-update INSTANCE_NAME -p '{
+   "dataservices":{
+      "redis": {
+         "storage_gb": 10, <------ Change to your preferred value
+         "members": 2, <------ Change to your preferred value
+         "host_flavor": "b3c.8x32.encrypted" <------ Change to your preferred value
+      }
+   }
+}'
+```
+{: pre}
+
+Example of full updates for {{site.data.keyword.databases-for-elasticsearch}}:
+
+```sh
+ibmcloud resource service-instance-update INSTANCE_NAME -p '{
+   "dataservices":{
+      "elasticsearch": {
+         "storage_gb": 10, <------ Change to your preferred value
+         "members": 2, <------ Change to your preferred value
+         "host_flavor": "b3c.8x32.encrypted" <------ Change to your preferred value
+      }
+   }
+}'
+```
+{: pre}
+
+## Restoring an {{site.data.keyword.databases-for-postgresql}} or {{site.data.keyword.databases-for-mongodb}} instance
 {: #ibmcloud-cdb-restore-instance}
 
 ```sh
@@ -176,9 +255,9 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLA
 ## Create and list backups
 {: #ibmcloud-cdb-create-backups}
 
-This is currently not available via the CLI. To create or list a backup, use the UI.
+The CLI doesn't currently support creating or listing backups. To create or list a backup, use the UI.
 
-## Manage users
+## Managing users
 {: #ibmcloud-cdb-manage-users}
 
 To create a user:
@@ -195,5 +274,5 @@ ibmcloud resource service-key-delete ( NAME | ID ) [-g RESOURCE_GROUP]
 ```
 {: pre}
 
-Updating a user is not possible for Gen 2 instances.
+You can't update a user for Gen 2 instances.
 {: note}

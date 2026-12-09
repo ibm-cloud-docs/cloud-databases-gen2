@@ -20,7 +20,7 @@ subcollection: cloud-databases-gen 2
 Monitor the health and resource usage of Gen 2 {{site.data.keyword.databases-for}} instances by enabling Platform Metrics and viewing the metrics for each database service.
 {: shortdesc}
 
-Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). Platform Metrics need to be enabled in the same region as your instance. Use the Metrics Router to configure which Sysdig instance your platform metrics flow to. For more information, see [IBM Cloud Metrics Routing](/docs/metrics-router){: external}.
+Monitoring for Gen 2 {{site.data.keyword.databases-for}} is provided through integration with the {{site.data.keyword.monitoringfull}} service. Your instances forward select information so that you can monitor instance health and resource usage. To start collecting and viewing monitoring data, follow the instructions to enable [Platform Metrics](/docs/monitoring?topic=monitoring-platform_metrics_enabling). You must enable Platform Metrics in the same region as your instance. Use the Metrics Router to configure which {{site.data.keyword.mon_full_notm}} instance receives your platform metrics. For more information, see [IBM Cloud Metrics Routing](/docs/metrics-router){: external}.
 You can then access your monitoring dashboard for each region from the {{site.data.keyword.monitoringfull_notm}} area in the [Cloud console](https://cloud.ibm.com/){: external} (under Observability).
 
 {{site.data.keyword.monitoringfull_notm}} is available for instances in every region. Instances in multizone regions (MZRs) - `eu-gb`, `eu-de`, `us-east`, `us-south`, `jp-tok`, `au-syd` - have their metrics in the same region.
@@ -38,7 +38,7 @@ The following sections describe the metrics that are common to all {{site.data.k
 ### CPU cores used per member
 {: #sysdig-monitor-dashboards-cpu-cores-used-per-member}
 
-The usage that is presented in this dashboard is the number of CPU cores used per member, which is measured in core seconds. This metric is available for all hosting models; you can monitor this metric for databases that are hosted as a single tenant on underlying hardware and for databases that run on multi-tenant hosts.
+The usage that is presented in this dashboard is the number of CPU cores used per member, which is measured in core seconds. This metric is available for all hosting models. You can monitor it for databases that are hosted as a single tenant on underlying hardware and for databases that run on multi-tenant hosts.
 Use this metric to track historical CPU allocation over time, which helps you decide how many CPU cores to allocate to your database to match your performance goals.
 
 ### CPU used per member (data only available with dedicated cores)
@@ -46,7 +46,7 @@ Use this metric to track historical CPU allocation over time, which helps you de
 
 The usage that is presented in this dashboard is a percentage of total CPU being used, based on the number of cores in your {{site.data.keyword.databases-for}} instance. For example, if you have 8 cores and your usage is 12.5%, then that percentage reflects that your database member is using 1 core's worth of CPU seconds. However, this does not guarantee that your member's workload is pinned to 1 core – the workload might be distributed unevenly among your 8 cores. In the same example, 25% usage reflects that your database member is using 2 cores' worth of CPU seconds out of your available 8 cores.
 
-The title of this metric specifies "data only available with dedicated cores," which is an anachronism. This panel now displays information about instances using the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model; however, it will not display information about any instances on the legacy hosting model once referred to as "dedicated cores." The hosting model transition deprecated dedicated cores, so no instances use the legacy hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#sysdig-monitor-dashboards-cpu-used-per-member-all).
+The title of this metric includes the phrase **data only available with dedicated cores**, which is an anachronism. This panel now displays information about instances that use the [Isolated Compute](/docs/cloud-databases?topic=cloud-databases-hosting-models&interface=ui#hosting-models-iso-compute-ui) hosting model. It doesn't display information about instances on the legacy hosting model that was once called dedicated cores. The hosting model transition deprecated dedicated cores, so no instances use the legacy hosting model anymore. This panel contains a subset of the metrics that are visible in the newer panel, [**CPU used per member (all instance types)**](#sysdig-monitor-dashboards-cpu-used-per-member-all).
 {: note}
 
 ### CPU used per member (all instance types)
@@ -2321,7 +2321,7 @@ Total number of successful backups for independent backup service
 ### Global attributes
 {: #global-attributes}
 
-The following attributes are available for segmenting all of the metrics listed above
+The following attributes are available for segmenting all of the metrics that are listed in this reference.
 
 | Attribute | Attribute Name | Attribute Description |
 |-----------|----------------|-----------------------|
@@ -2336,7 +2336,7 @@ The following attributes are available for segmenting all of the metrics listed 
 ### Additional attributes
 {: #additional-attributes}
 
-The following attributes are available for segmenting one or more attributes as described in the reference above. See the individual metrics for segmentation options.
+The following attributes are available for segmenting one or more attributes as described in the metric descriptions. See the individual metrics for segmentation options.
 
 | Attribute | Attribute Name | Attribute Description |
 |-----------|----------------|-----------------------|

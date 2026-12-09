@@ -73,7 +73,7 @@ To create a manual backup in the UI, go to the **Backups and restore** tab of yo
 
 Backups are restored to a new instance. After the new instance finishes provisioning, your data in the backup file is restored into the new instance.
 
-By default, the new instance is auto-sized to the default disk size and same host size as the source instance at the time of the backup from which you are restoring. To adjust the resources that are allocated to the new instance, use the optional fields in the UI, CLI, or API to resize the new instance. Be sure to allocate enough for your data and workload; if the instance is not given enough resources or the backup contains more storage than the default disk size and a disk size is not specified, the restore fails.
+By default, the new instance is provisioned with the default disk capacity and the same host profile as the source instance at the time of the backup from which you are restoring. To adjust the resources that are allocated to the new instance, use the optional fields in the UI, CLI, or API to resize the new instance. Be sure to allocate enough for your data and workload; if the instance is not given enough resources or the backup contains more storage than the default disk capacity and a disk capacity is not specified, the restore fails.
 
 Do not delete the source instance while the backup is restoring. Before you delete the old instance, wait until the new instance is provisioned and the backup is restored. Deleting an instance also deletes its backups.
 {: tip}
@@ -89,7 +89,7 @@ To restore a backup to a new service instance:
 3. On the **Provisioning** page, select from some available options.
     - You provide the name of the new service instance.
     - You can choose the initial resource allocation, either to expand or shrink the resources on the new instance. Note that if you decrease your resource amount, it may lead to provision failure or your database not functioning properly.
-4. Click **Restore backup**. A "restore from backup started" message appears. Clicking **Your new instance is available now** takes you to your _Resources List_.
+4. Click **Restore backup**. The message `restore from backup started` appears. Clicking **Your new instance is available now** takes you to your _Resources List_.
 
 ### Restoring a backup in the CLI
 {: #restore-backup-cli}
@@ -127,7 +127,7 @@ ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_ID gen2-PLAN_NAM
 ```
 {: pre}
 
-The `host_flavor` should be an appropriate-sized host. For more information, see [the list of available values](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui).
+Set `host_flavor` to a host profile that meets your data and workload needs. For more information, see [the list of available values](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-isolated-compute&interface=ui).
 {: note}
 
 A pre-formatted command for a specific backup is available in detailed view of the backup on the **Backups and restore** tab of your instance's dashboard.
@@ -172,7 +172,7 @@ The previous command will restore a backup to a machine of the same configuratio
 {: #restore-api-optional}
 {: api}
 
-Optional parameters are available through the Resource Controller API. Use them if you need to customize resources, change the host size, deploy to a specific version, or use a {{site.data.keyword.keymanagementserviceshort}} key for BYOK encryption on the new instance.
+Optional parameters are available through the Resource Controller API. Use them if you need to customize resources, change the host profile, deploy to a specific version, or use a {{site.data.keyword.keymanagementserviceshort}} key for BYOK encryption on the new instance.
 
 If you need to adjust resources, add any of the optional parameters `key_protect_key`, `storage_gb`, `host_flavor` or `version` and their preferred values to the body of the request.
 

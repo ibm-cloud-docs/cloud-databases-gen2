@@ -32,7 +32,7 @@ Use a checklist to prepare your Gen 2 {{site.data.keyword.databases-for}} instan
 - [ ] To ensure you receive messages, enroll in [IBM Cloud notifications](/docs/support?topic=support-email-prefs){: external}, specifically the "Resource Activity" notification. We directly notify you when your database version is approaching end of life. In addition, you can bookmark our [Database version lifecycle policy](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy), which is kept up to date with end of life dates and resources for all databases.
 
 
-## Sample "Getting to production" checklist
+## Sample getting-to-production checklist
 {: #sample-checklist}
 
 - [ ] Create a database with the required compute profile and disk. Gen 2 instances are only available with Isolated Compute, which provides hypervisor level isolation with guaranteed vCPU and RAM.
@@ -47,7 +47,7 @@ Use a checklist to prepare your Gen 2 {{site.data.keyword.databases-for}} instan
 
 - [ ] Make sure that your application uses TLS for connecting to the database. Insecure connections to {{site.data.keyword.databases-for}} are not supported.
 - [ ] Thoroughly load test, and then load test again.
-- [ ] Validate the application's reconnect logic. For some applications retry is not enough and you must reconnect. Review the article, ["Unresponsive Redis Service"](https://developer.ibm.com/articles/error-detection-and-handling-with-redis/){: external} for an example of implementation on {{site.data.keyword.databases-for-redis_full}}.
+- [ ] Validate the application's reconnect logic. For some applications retry is not enough and you must reconnect. Review the article, [Unresponsive Redis Service](https://developer.ibm.com/articles/error-detection-and-handling-with-redis/){: external} for an example of implementation on {{site.data.keyword.databases-for-redis_full}}.
 - [ ] Set up development and testing environments as separate instances, then work through this checklist again.
 - [ ] Complete [Disaster recovery](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-ha-dr) testing. Test restoring your application to a different IBM Cloud region. Ensure you are able to connect to a "restored" database with new connection details.
     * Understand your Recovery Point Objective (RPO) and Recovery Time Objective (RTO) requirements and ensure that you can meet them with your database's configuration.

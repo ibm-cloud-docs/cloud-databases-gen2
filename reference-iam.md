@@ -48,7 +48,7 @@ The following table provides a general overview of actions that are mapped to pl
 ## Actions for {{site.data.keyword.databases-for}} API
 {: #actions}
 
-IAM access for Gen 2 {{site.data.keyword.databases-for}} is no longer managed through the {{site.data.keyword.databases-for}} API or CLI plug in; it is now handled via IBM Cloud Resource Controller.
+IAM access for Gen 2 {{site.data.keyword.databases-for}} is no longer managed through the {{site.data.keyword.databases-for}} API or CLI plug-in. The {{site.data.keyword.cloud_notm}} Resource Controller now handles IAM access.
 
 Access to certain API endpoints and requests is governed by role. The following lists the access policy for each role for {{site.data.keyword.databases-for}}.
 
