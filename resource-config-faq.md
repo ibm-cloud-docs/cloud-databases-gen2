@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -11,14 +11,14 @@ keywords: resource config, resource configuration
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Resource configuration FAQ
+# Resource configuration FAQ for Gen 2 {{site.data.keyword.databases-for}}
 {: #faq-resource-config}
 {: faq}
 {: support}
 
 [Gen 2]{: tag-purple}
 
-Find out how to retrieve the resource configuration of a Gen 2 instance through the UI or the CLI.
+Retrieve the resource configuration of a Gen 2 {{site.data.keyword.databases-for}} instance, including memory, CPU, and disk scaling groups, by using the UI or the CLI.
 {: shortdesc}
 
 ## How do I retrieve the resource configuration for a {{site.data.keyword.databases-for}} instance?

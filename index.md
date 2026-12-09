@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: postgresql gen 2, mongodb gen 2, provision service, choose service
 
@@ -12,13 +12,13 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Choose your service
+# Choose a Gen 2 {{site.data.keyword.databases-for}} service on {{site.data.keyword.cloud_notm}}
 {: #gen2-offerings}
 
 [Gen 2]{: tag-purple}
 
 
-Choose a Gen 2 managed database or messaging service that is hosted in {{site.data.keyword.cloud_notm}}, and learn how to provision it.
+Choose a Gen 2 managed database or messaging service on {{site.data.keyword.cloud_notm}} for your application workload, and learn how to provision your new instance.
 {: shortdesc}
 
 {{site.data.keyword.databases-for}} are managed databases, and a messaging queue, that are hosted in {{site.data.keyword.cloud_notm}} and integrated with other {{site.data.keyword.cloud_notm}} services. Gen 2 {{site.data.keyword.databases-for}} support the same data technologies as Gen 1 instances with a richer feature set, enhanced security and networking, and is more suitable for cloud-native workloads. For more information, see [Overview of Gen 1 and Gen 2](/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2&interface=ui). 

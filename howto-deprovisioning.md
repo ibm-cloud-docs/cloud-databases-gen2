@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -18,7 +18,7 @@ keywords: deprovision cloud databases, databases with terraform, deprovisioning 
 [Gen 2]{: tag-purple}
 
 
-Delete a Gen 2 database deployment, and recover or permanently remove it during the 3-day soft-delete period.
+Delete a Gen 2 {{site.data.keyword.databases-for}} deployment, then restore it or remove its data permanently, including cryptoshredding, within the 3-day soft-delete period.
 {: shortdesc}
 
 When an {{site.data.keyword.cloud}} Databases deployment is deleted, it is put in a soft-deleted state for 3 days after which it is removed. Soft-deleted deployments can be recovered by following the steps below.

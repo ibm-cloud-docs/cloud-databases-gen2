@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,29 +12,29 @@ keywords: api
 
 {{site.data.keyword.attribute-definition-list}}
 
-# {{site.data.keyword.databases-for}} API
+# Using the {{site.data.keyword.databases-for}} Gen 2 API to manage instances
 {: #api}
 
 [Gen 2]{: tag-purple}
 
 
-Use the Resource Controller API to work with your Gen 2 database instances, including authentication and the available operations.
+Use the Resource Controller API to list, get, and provision Gen 2 {{site.data.keyword.databases-for}} instances, with authentication, errors, pagination, and rate limits.
 {: shortdesc}
 
-The {{site.data.keyword.databases-for}} API generally utilizes the [Resource Controller API](https://cloud.ibm.com/apidocs/resource-controller/resource-controller#intro){: external} for operation purposes. Use this API document to work with your data services.
+The {{site.data.keyword.databases-for}} API generally utilizes the [Resource Controller API](/docs/apis/resource-controller/resource-controller#intro){: external} for operation purposes. Use this API document to work with your data services.
 {: note}
 
 ## Authentication
 {: #api-authentication}
 
-Access to the API uses token authentication, by using the header `Authorization: Bearer <token>`. The token must be [IAM-issued](/apidocs/iam-identity-token-api). You can send in an IAM API key directly as the token or [use the API key to generate an IAM bearer token](/docs/iam?topic=iam-iamtoken_from_apikey&interface=ui).
+Access to the API uses token authentication, by using the header `Authorization: Bearer <token>`. The token must be [IAM-issued](/docs/apis/iam-identity-token-api). You can send in an IAM API key directly as the token or [use the API key to generate an IAM bearer token](/docs/iam?topic=iam-iamtoken_from_apikey&interface=ui).
 
 To call each method, you'll need to be [assigned a role](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-iam) that includes the required IAM actions. Each method lists the associated action. For more information about IAM actions and how they map to roles, see [Managing access for {{site.data.keyword.cloud}}](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-iam).
 
 ## Error handling
 {: #api-error-handling}
 
-The API uses standard `HTTP` response codes to indicate whether a method completed successfully. A `200` response always indicates success. A `4xx` type response is some sort of failure, and a `500` type response usually indicates an internal system error. Any of these responses might be accompanied by a JSON formatted body that contains more detailed error information.
+The API uses standard `HTTP` response codes to indicate whether a method completed successfully. A `200` response always indicates success. A `4xx` type response is some sort of failure, and a `500` type response usually indicates an internal system error. Any of these responses can include a JSON-formatted body that contains more detailed error information.
 
 ## Event tracking
 {: #api-event-tracking}
@@ -46,7 +46,7 @@ You can monitor API activity within your account by using the [{{site.data.keywo
 ## Deployment IDs and CRNs
 {: #api-deployment}
 
-Deployment IDs are CRNs on the Cloud Data Services platform. When you use the CRN, remember to URL encode the CRN value as it might include the forward-slash (/) %2F character.
+Deployment IDs are CRNs on the Cloud Data Services platform. When you use the CRN, remember to URL encode the CRN value because it can include the forward-slash (/) %2F character.
 
 Example: The following CRN
 

@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: gen 2, pricing
 
@@ -11,13 +11,13 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Pricing for Gen 2 {{site.data.keyword.databases-for}}
+# Pricing for Gen 2 {{site.data.keyword.databases-for}} instances and backups
 {: #pricing}
 
 [Gen 2]{: tag-purple}
 
 
-Learn how the cost of a Gen 2 database instance is determined by the database, vCPU, RAM, disk storage, and backup size and retention.
+Learn how Gen 2 {{site.data.keyword.databases-for}} pricing depends on the database, compute profile, vCPU, RAM, disk storage, and backup size and retention, and estimate costs.
 {: shortdesc}
 
 The charge for an {{site.data.keyword.databases-for}} instance is determined by the following five factors:
@@ -113,7 +113,7 @@ Gen 2 {{site.data.keyword.databases-for}} uses independent backups with a snapsh
 By default, all Gen 2 {{site.data.keyword.databases-for}} provides a daily backup that is stored for 30 days. These backups, and any on-demand backups you make, all count toward the free allocation.
 
 ### Independent backups billing
-{: #independent-backups-billing}
+{: #pricing-independent-backups-billing}
 
 Independent backups are billed as separate service instances:
 

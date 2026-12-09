@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,13 +12,13 @@ keywords: HA for cloud-databases, DR for cloud-databases, high availability for 
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Understanding high availability
+# Understanding high availability in Gen 2 {{site.data.keyword.databases-for}}
 {: #ha-dr}
 
 [Gen 2]{: tag-purple}
 
 
-Learn how Gen 2 database instances stay available through multizone regions, replication, backups, and application-level high availability.
+Learn how Gen 2 {{site.data.keyword.databases-for}} instances stay available through multizone regions, replication, backups, and application-level high availability.
 {: shortdesc}
 
 This document reflects general availability for Gen 2 {{site.data.keyword.databases-for}}, which are progressively rolling out across new regions. You can track regional availability in [Overview of Gen 1 (Classic) and Gen 2 (VPC)](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2).

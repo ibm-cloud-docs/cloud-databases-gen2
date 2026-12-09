@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: independent backups, backup portability, data portability, cloud databases
 
@@ -16,7 +16,7 @@ subcollection: cloud-databases-gen2
 
 [Gen 2]{: tag-purple}
 
-Move your data out of {{site.data.keyword.cloud_notm}} by restoring an independent backup and exporting it with database-native tools.
+Move your data out of {{site.data.keyword.cloud_notm}} by restoring an independent backup to a supported database deployment and exporting it with database-native tools.
 {: shortdesc}
 
 Independent backups preserve database data independently of the lifecycle of the original deployment. To move data outside of {{site.data.keyword.cloud_notm}}, restore an independent backup to a supported database deployment and use database-native export tools to create a portable copy of your data.
@@ -66,7 +66,7 @@ To move data to another cloud provider or on-premises environment, restore the i
 Supported export formats depend on the database engine and can include:
 
 - SQL dumps and schema exports for PostgreSQL and MySQL.
-- BSON dumps and collection exports for MongoDB.
+- Binary JSON (BSON) dumps and collection exports for MongoDB.
 
 For database-specific export formats and procedures, see the documentation for your database service.
 

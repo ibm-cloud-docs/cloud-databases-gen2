@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords: scaling, scale instance, resources, cloud databases
 
@@ -12,13 +12,13 @@ subcollection: cloud-databases-gen2
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Scale an instance
+# Scaling a Gen 2 {{site.data.keyword.databases-for}} instance on {{site.data.keyword.cloud_notm}}
 {: #scale-instance}
 
 [Gen 2]{: tag-purple}
 
 
-Scale the resources of a Gen 2 database instance through the catalog, the CLI plug-in, or the API.
+Scale the resources of a Gen 2 database instance by using the catalog, the CLI plug-in, the API, or Terraform, and find the scaling steps for your service.
 {: shortdesc}
 
 Complete the steps for scaling a {{site.data.keyword.databases-for}} instance of your preferred service. Scale through the [catalog](https://cloud.ibm.com/catalog){: external}, the [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference ){: external},

@@ -1,10 +1,10 @@
 ---
 
 copyright:
-  years: 2026
-lastupdated: "2026-11-05"
+  years: 2025, 2026
+lastupdated: "2026-12-09"
 
-keywords: cloud databases release notes
+keywords: cloud databases release notes, gen 2, new regions, single-node, maintenance windows, context-based restrictions, migration, flex profiles, hpcs, key protect
 
 subcollection: cloud-databases-gen2
 
@@ -14,12 +14,12 @@ content-type: release-note
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Release notes
+# Release notes for {{site.data.keyword.databases-for}} Gen 2 on {{site.data.keyword.cloud_notm}}
 {: #databases-relnotes}
 
 [Gen 2]{: tag-purple}
 
-Use these release notes to learn about the latest updates to {{site.data.keyword.databases-for}} that are grouped by _date_ or _build number_.
+See what changed in Gen 2 {{site.data.keyword.databases-for}} on VPC, from new regions and general availability to feature, pricing, and migration updates, by date.
 {: shortdesc}
 
 ## 5 November 2026
@@ -27,7 +27,7 @@ Use these release notes to learn about the latest updates to {{site.data.keyword
 {: release-note}
 
 New regions available for Gen 1 to Gen 2 migration
-:  Migration from Gen 1 (Classic) to Gen 2 (VPC) is now available in the `br-sao` and `us-south` regions, in addition to `us-east`, for all {{site.data.keyword.databases-for}} services. 
+:  Migration from Gen 1 (Classic) to Gen 2 (VPC) is now available in the `br-sao` and `us-south` regions, in addition to `us-east`, for all {{site.data.keyword.databases-for}} services. For more information, see [Migrating {{site.data.keyword.databases-for}} deployments from Gen 1 to Gen 2](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-migrating-cloud-databases-from-gen-1-to-gen-2).
 
 ## 2 November 2026
 {: #cloud-databases-gen2-02nov2026}
@@ -98,7 +98,7 @@ The {{site.data.keyword.databases-for}} Gen 2 is now available in all VPC multiz
 {{site.data.keyword.databases-for}} Gen 2 is now available in Frankfurt
 : {{site.data.keyword.databases-for}} Gen 2 is now also available in Frankfurt (eu-de), in addition to Chennai - Airtel (in-che), Montreal (ca-mon), and Mumbai (in-mum). For more information, see [Overview of Gen 1 and Gen 2](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-overview-gen1-gen2&interface=ui#feature-differentiators).
 
-## 01 June 2026
+## 1 June 2026
 {: #cloud-databases-gen2-01jun2026}
 {: release-note}
 
@@ -122,7 +122,7 @@ Deprecation of {{site.data.keyword.hscrypto}}
 : {{site.data.keyword.cloud}} is transitioning its dedicated key management offering from {{site.data.keyword.hscrypto}} to {{site.data.keyword.keymanagementservicelong}} Dedicated (Single Tenant). As part of this transition, {{site.data.keyword.hscrypto}} will reach **End of Life (EOL) on March 20, 2027**. After this date, the service will no longer be supported, and any remaining instances will be terminated.
 To ensure continued service availability and support, you must migrate all existing HPCS root keys to {{site.data.keyword.keymanagementservicelong_notm}} Dedicated (Single Tenant) before the EOL date. For more information on how to migrate your encryption keys, see [Migrating from {{site.data.keyword.hscrypto}} (HPCS) to {{site.data.keyword.keymanagementserviceshort}} Dedicated (KP-ST)](/docs/EventStreams-gen2?topic=EventStreams-gen2-managing_encryption#migrating_hpcs_to_kp).
 
-## 02 March 2026
+## 2 March 2026
 {: #cloud-databases-gen2-02mar2026}
 {: release-note}
 
@@ -143,5 +143,5 @@ see [Overview of Gen 1 and Gen 2{{site.data.keyword.databases-for}}](/docs/datab
 {: release-note}
 
 {{site.data.keyword.databases-for}} Gen 2 is now in beta
-: Support for Mongo v8: Built on VPC architecture with software-defined networking, delivering enhanced security and flexibility.
+: Support for {{site.data.keyword.databases-for-mongodb}} v8: Built on VPC architecture with software-defined networking, delivering enhanced security and flexibility.
 : Now available in the Montreal region, giving developers early access to next-generation database innovation.

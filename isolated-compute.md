@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 subcollection: cloud-databases-gen2
 
@@ -12,12 +12,12 @@ keywords: isolated compute, host size, vcpu, ram
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Gen 2 isolated compute
+# Isolated compute for Gen 2 {{site.data.keyword.databases-for}} instances
 {: #isolated-compute}
 
 [Gen 2]{: tag-purple}
 
-Use isolated compute to run Gen 2 database instances on dedicated hosts for high-performance, secure enterprise workloads.
+Use isolated compute to run Gen 2 {{site.data.keyword.databases-for}} instances on dedicated hosts for high-performance, secure enterprise workloads, and pick a profile.
 {: shortdesc}
 
 {{site.data.keyword.databases-for}} (on Gen 2 platform) offers an isolated compute hosting model designed for enterprise-grade workloads that demand high performance, security, and dedicated resources.
@@ -36,7 +36,7 @@ In the isolated compute model, CPU and RAM resources are fixed at the time of pr
 ## Isolated compute capacity
 {: #isolated-compute-capacity}
 
-These management containers take up some overhead (10-12%) in your isolated compute instance, consuming a portion of the machine's CPU and RAM, with the remainder available for your database to use. A portion of the database capacity will be allocated to essential operations such as security, ensuring data integrity and protection.
+These management containers take up some overhead (10-12%) in your isolated compute instance, consuming a portion of the machine's CPU and RAM, with the remainder available for your database to use. A portion of the database capacity will be allocated to essential operations such as security, ensuring data integrity and protection. 
 
 ## Compute profile types
 {: #isolated-compute-profile-types}

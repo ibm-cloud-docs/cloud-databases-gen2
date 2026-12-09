@@ -11,13 +11,18 @@ toc:
   - navgroup:
       id: overview
       topics:
-      - index.md
-      - overview.md
-      - isolated-compute.md
+      - topic: index.md
+        navtitle: Choose your service
+      - topic: overview.md
+        navtitle: Comparing Gen 1 and Gen 2
+      - topic: isolated-compute.md
+        navtitle: Isolated compute
       - topic: pricing.md
         navtitle: Pricing
-      - db-version-policy.md
-      - release-notes.md
+      - topic: db-version-policy.md
+        navtitle: Versioning policy
+      - topic: release-notes.md
+        navtitle: Release notes
       - link:
           label: Gen 1 docs
           href: https://cloud.ibm.com/docs/cloud-databases
@@ -27,47 +32,66 @@ toc:
       - topic: learn-getting-to-production.md
         navtitle: Getting to production
       - topic: private-connections.md
+        navtitle: Using private endpoints
   - navgroup:
       id: howto
       topics:
-      - migration_landing.md
-      - notifications.md
-      - scaling.md
-      - maintenance-windows.md
+      - topic: migration_landing.md
+        navtitle: Migrating from Gen 1 to Gen 2
+      - topic: notifications.md
+        navtitle: Setting up notifications
+      - topic: scaling.md
+        navtitle: Scaling an instance
+      - topic: maintenance-windows.md
+        navtitle: Maintenance windows
       - topic: single-node.md
         navtitle: Single-node deployments
-      - closures.md
+      - topic: closures.md
+        navtitle: Migrating to a new data center
       - topicgroup:
           label: Managing backups
           topics:
-          - backup-restore.md
-          - coupled-backups.md
-          - independent-backups.md
-          - backups-data-portability.md
+          - topic: backup-restore.md
+            navtitle: Comparing Gen 1 and Gen 2 backups
+          - topic: coupled-backups.md
+            navtitle: Coupled backups
+          - topic: independent-backups.md
+            navtitle: Independent backups
+          - topic: backups-data-portability.md
+            navtitle: Data portability
       - topicgroup:
           label: Observability
           topics:
-          - set-up-logging-monitoring.md
+          - topic: set-up-logging-monitoring.md
+            navtitle: Setting up logging and monitoring
           - topic: logging.md
             navtitle: Logging
           - topic: reference-monitoring.md
+            navtitle: Monitoring
           - topic: at-events.md
             navtitle: Activity tracking events
       - topicgroup:
           label: Enhancing security
           topics:
-          - secure.md
+          - topic: secure.md
+            navtitle: Securing your service
           - topic: manage-scc.md
             navtitle: Managing security and compliance
-          - howto-cbr.md
-          - reference-iam.md
-          - reference-key-protect.md
-          - howto-deprovisioning.md
+          - topic: howto-cbr.md
+            navtitle: Context-based restrictions
+          - topic: reference-iam.md
+            navtitle: Identity and Access Management
+          - topic: reference-key-protect.md
+            navtitle: Encryption with your own keys
+          - topic: howto-deprovisioning.md
+            navtitle: Deleting your deployment
   - navgroup:
       id: reference
       topics:
-      - cli.md
-      - api.md
+      - topic: cli.md
+        navtitle: CLI
+      - topic: api.md
+        navtitle: API
       - topicgroup:
           label: High availability and disaster recovery
           topics:
@@ -106,5 +130,7 @@ toc:
           topics:
           - topic: faq.md
             navtitle: Gen 2 FAQ
-          - availability-zones-faq.md
-          - resource-config-faq.md
+          - topic: availability-zones-faq.md
+            navtitle: Availability zones FAQ
+          - topic: resource-config-faq.md
+            navtitle: Resource configuration FAQ
