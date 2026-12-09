@@ -79,7 +79,7 @@ Platform logs for Gen 2 instances differ from Gen 1. {{site.data.keyword.databas
 
 {{site.data.keyword.databases-for}} generates platform logs for the severity types debug, error, info, warning, and critical.
 
-Platform logs from your database instances can be routed to any region supported in the table in [Locations where logs are sent by Logs Routing](#lr-locations). Logs from Chennai (`in-che`) is routed to Tokyo (`jp-tok`) and Paris (`eu-par01`) is routed to Frankfurt (`eu-de`).
+Platform logs from your database instances can be routed to any region that is listed in [Locations where logs are sent by Logs Routing](#lr-locations). Logs from Chennai (`in-che`) are routed to Tokyo (`jp-tok`), and logs from Paris (`eu-par01`) are routed to Frankfurt (`eu-de`).
 
 
 

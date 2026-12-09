@@ -44,7 +44,7 @@ Classic services run on IBM's Original **Classic Platform**, while Gen 2 runs on
 | **Performance** | Network speeds up to ~50 Gbps | Network speeds up to 200 Gbps |
 | **Zone architecture** | Limited use of zone architecture | Strong multi-zone availability |
 | **Security** | Older networking/security approach | VPEs, IAM-native integration, modern cloud networking |
-| **Provisioning** | Less flexibile provisioning model, slower to modify | Fast, API/CLI/Terraform-first model |
+| **Provisioning** | Less flexible provisioning model, slower to modify | Fast, API/CLI/Terraform-first model |
 | **Scaling** | Fixed instance profiles with Isolated and Shared Compute models| Faster, more flexible scaling with modern isolated compute profiles  |
 {: caption="Key differences" caption-side="bottom"}
 
@@ -124,7 +124,7 @@ Yes, with:
 
 - Snapshot-based backups.
 - More performant and predictable backup and restore performance due to newer Gen 2 storage architecture.
-- Indpenedent backups (currently for {{site.data.keyword.databases-for-mysql}} only).
+- Independent backups (currently for {{site.data.keyword.databases-for-mysql}} only).
 
 For more information, see [Comparison of Gen 1 and Gen 2 backups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-comparison-backups#independent-backups-features).
 
@@ -142,7 +142,7 @@ Gen 2 provides:
 ### Are there pricing changes?
 {: #faq-10}
 
-Yes. {{site.data.keyword.cloud}} Gen 2 Databases use the same pricing model as Gen 1, but the overall pricing structure is more aligned with broader market expectations. Backup-related pricing now follows a snapshot-based model consistent with standard database-industry practices. Storage costs are also reduced by approximately 60%. The exact impact on your workload depends on your service and configuration.
+Yes. {{site.data.keyword.cloud}} Gen 2 Databases use the same pricing model as Gen 1, but the overall pricing structure is more aligned with broader market expectations. Backup-related pricing now follows a snapshot-based model consistent with standard database-industry practices. Storage costs are also reduced by approximately 60%. The exact impact on your workload depends on your service and configuration. 
 
 ### Do Gen 2 database services integrate better with automation tools?
 {: #faq-11}

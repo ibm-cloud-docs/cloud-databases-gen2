@@ -80,7 +80,7 @@ Gen 2 offers two types of compute profiles designed to meet different workload r
 | 32x128 | 32 vCPU x 128 GB RAM |
 {: caption="Flex profile selections" caption-side="bottom"}
 
-The total cost of your {{site.data.keyword.databases-for}} deployment will consist of the the cost of each vCPU x RAM profile, disk storage in GB and backup storage (for all members), prorated hourly.
+The total cost of your {{site.data.keyword.databases-for}} deployment will consist of the cost of each vCPU x RAM profile, disk storage in GB and backup storage (for all members), prorated hourly.
 {: note}
 
 ### Disk storage
