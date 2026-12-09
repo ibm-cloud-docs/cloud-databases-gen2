@@ -92,7 +92,7 @@ Install and verify the required database client, and connect to the database usi
 | --- | --- | --- |
 | {{site.data.keyword.databases-for-postgresql}} | `psql` | You can connect to the VSI from a local environment by sending the root certificate from a local machine to a VSI: `$ PGPASSWORD=PASSWORD psql`. You can verify your connection with the following command (optional): `\list` |
 | {{site.data.keyword.databases-for-mongodb}} | `mongosh` | You can verify your connection with the following command:`--eval "db.stats()"` |
-{: caption="Client tools and example connection commands for private access" }
+{: caption="Client tools and example connection commands for private access" caption-side="bottom"}
 
 ### Step 7 (optional): Connect to your database from your local machine
 {: #howto-privateendpoints-vsi7}
@@ -113,7 +113,7 @@ To connect to your database from your local machine, use SSH port forwarding (an
     | `VPE_HOSTNAME` | The hostname of your database from the service key that you created in [Step 5](#howto-privateendpoints-vsi5). |
     | `DATABASE_PORT` | The port of your database from the service key. |
     | `FLOATING_IP_ADDRESS` | The floating IP address of your VSI. |
-    {: caption="SSH port forwarding variables"}
+    {: caption="SSH port forwarding variables" caption-side="bottom"}
 
     The `-N` option opens the tunnel without running a remote command, and the `-L` option forwards connections on `LOCAL_PORT` on your local machine through the VSI to `VPE_HOSTNAME:DATABASE_PORT`.
 
@@ -172,9 +172,10 @@ Download the VPN client file and use a VPN client to connect to the VPN.
 |-----------|-------------|
 | {{site.data.keyword.databases-for-postgresql}}    | `psql`  |
 | {{site.data.keyword.databases-for-mongodb}}       | `mongosh` |
-{: caption="Client tools for private access via VPN"}
+{: caption="Client tools for private access via VPN" caption-side="bottom"}
 
-**{{site.data.keyword.databases-for-postgresql}} (`psql`):**
+#### {{site.data.keyword.databases-for-postgresql}} (`psql`)
+{: #howto-privateendpoints-vpn7-psql}
 
 ```bash
 PGUSER=USERNAME \
@@ -192,7 +193,8 @@ Verify your connection by listing the databases:
 ```
 {: pre}
 
-**{{site.data.keyword.databases-for-mongodb}} (`mongosh`):**
+#### {{site.data.keyword.databases-for-mongodb}} (`mongosh`)
+{: #howto-privateendpoints-vpn7-mongosh}
 
 ```bash
 mongosh \
@@ -248,9 +250,10 @@ Connect to your database from an on-premise location by installing and verifying
 |-----------|-------------|
 | {{site.data.keyword.databases-for-postgresql}}   | `psql`  |
 | {{site.data.keyword.databases-for-mongodb}}      | `mongosh` |
-{: caption="Client tools for private access via a site-to-site VPN"}
+{: caption="Client tools for private access via a site-to-site VPN" caption-side="bottom"}
 
-**{{site.data.keyword.databases-for-postgresql}} (`psql`):**
+#### {{site.data.keyword.databases-for-postgresql}} (`psql`)
+{: #howto-privateendpoints-site2site6-psql}
 
 ```bash
 PGUSER=USERNAME \
@@ -268,7 +271,8 @@ Optionally, verify your connection by listing the databases:
 ```
 {: pre}
 
-**{{site.data.keyword.databases-for-mongodb}} (`mongosh`):**
+#### {{site.data.keyword.databases-for-mongodb}} (`mongosh`)
+{: #howto-privateendpoints-site2site6-mongosh}
 
 ```bash
 mongosh \
