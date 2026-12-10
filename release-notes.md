@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-10"
 
 keywords: cloud databases release notes, gen 2, new regions, single-node, maintenance windows, context-based restrictions, migration, flex profiles, hpcs, key protect
 
@@ -21,6 +21,13 @@ content-type: release-note
 
 See what changed in Gen 2 {{site.data.keyword.databases-for}} on VPC, from new regions and general availability to feature, pricing, and migration updates, by date.
 {: shortdesc}
+
+## 10 December 2026
+{: #cloud-databases-gen2-10dec2026}
+{: release-note}
+
+More regions available for Gen 1 to Gen 2 migration
+:  Migration from Gen 1 (Classic) to Gen 2 (VPC) is now available in the Sydney (`au-syd`), Osaka (`jp-osa`), Tokyo (`jp-tok`), Toronto (`ca-tor`), Madrid (`eu-es`), and London (`eu-gb`) regions, in addition to Washington (`us-east`), Dallas (`us-south`), and São Paulo (`br-sao`), for all {{site.data.keyword.databases-for}} services. For more information, see [Migrating {{site.data.keyword.databases-for}} deployments from Gen 1 to Gen 2](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-migrating-cloud-databases-from-gen-1-to-gen-2).
 
 ## 5 November 2026
 {: #cloud-databases-gen2-05nov2026}
