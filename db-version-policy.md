@@ -115,7 +115,7 @@ When the open-source community or vendor announces an end-of-maintenance date in
 
 1. **{{site.data.keyword.cloud_notm}} status page announcement**: For example: [End of support notices](https://cloud.ibm.com/status/announcement?query=End+of+Support+Notices){: external}.
 2. **Service release notes**: For example: {{site.data.keyword.databases-for-postgresql}} version 12 end of life on January 22, 2025
-3. **Email notification**: Email notifications are sent if your account notification settings are configured to include email addresses. The email contains a *Notifications* link that takes you to the **Notifications Management** page. For more information, see [Setting up distribution lists for {{site.data.keyword.cloud_notm}} notifications](/docs/support?topic=support-add-users-distribution-list) and [Setting email preferences for notifications](https://cloud.ibm.com/user/notifications){: external}.
+3. **Email notification**: Email notifications are sent if your account notification settings are configured to include email addresses. The email contains a *Notifications* link that takes you to the **Notifications Management** page. For more information, see [Setting up distribution lists for {{site.data.keyword.cloud_notm}} notifications](/docs/support?topic=support-add-users-distribution-list){: external} and [Setting email preferences for notifications](https://cloud.ibm.com/user/notifications){: external}.
 
 Ensure that your account is configured to receive both platform and resource notifications:
 

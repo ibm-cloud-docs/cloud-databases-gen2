@@ -101,7 +101,7 @@ Create {{site.data.keyword.logs_full_notm}} and configure routing by setting the
 
 
 
-{{site.data.keyword.databases-for}} logs can be viewed in on the {{site.data.keyword.logs_full_notm}} instance created. Go to the [Logging instance page](https://cloud.ibm.com/observability/logging){: external} and click on _Dashboard._
+{{site.data.keyword.databases-for}} logs can be viewed in the {{site.data.keyword.logs_full_notm}} instance that you created. Go to the [Logging instance page](https://cloud.ibm.com/observability/logging){: external} and click _Dashboard_.
 
 ### Launching {{site.data.keyword.logs_full_notm}} from the {{site.data.keyword.databases-for}} page
 {: #log-launch-integrated}

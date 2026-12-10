@@ -143,7 +143,7 @@ Independent backups appear as separate service instances in your {{site.data.key
 
 1. Navigate to your [Resource List](https://cloud.ibm.com/resources){: external}.
 2. Filter by service type to show backup instances.
-3. Click on a backup instance to view details and manage its lifecycle.
+3. Click a backup instance to view details and manage its lifecycle.
 
 ### Instance backups and Restore tab
 {: #instance-view}
@@ -263,7 +263,7 @@ If you plan to make major changes to your instance, like scaling or removing dat
 
 To create a manual backup in the UI, go to the **Backups and restore** tab of your instance then click **Create backup**. A message is displayed that a backup is in progress, and an on-demand backup is added to the list of available backups.
 
-Once the backup provisioning is completed, you can see the details of the backup like the Backup CRN, associated database instance and its version, region, status and storage used.
+After the backup provisioning completes, you can see backup details such as the backup CRN, associated database instance and version, region, status, and storage used.
 
 ### Creating an independent backup by using the CLI
 {: #creating-independent-backup-cli}
@@ -804,7 +804,7 @@ Be aware of the following limitations:
 - Bulk operations (bulk copy, bulk delete) are not supported.
 - Independent backups cannot be downloaded; use database-specific tools (for example, `mysqldump`, `pg_dump`, or `mongodump`) for local backups.
 - Backup retention duration is not yet configurable (30 days default).
-- You can create upto 50 on-demand backups per database instance.
+- You can create up to 50 on-demand backups per database instance.
 - On-demand backup on MySQL is not supported.
 
 ## Related resources for independent backups
