@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 subcollection: cloud-databases-gen2
 
@@ -35,7 +35,7 @@ To delete your deployment from the Resource list section dashboard of the {{site
 {: #restore-deployment-ui}
 {: ui}
 
-Soft-deleted instances must be restored using the [CLI](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-independent-backups&interface=cli#restore-backup-cli).
+Soft-deleted instances must be restored using the [CLI](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-independent-backups&interface=cli#independent-restore-backup-cli).
 
 ## Deleting your deployment using the CLI
 {: #delete-deployment-cli}

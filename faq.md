@@ -52,7 +52,7 @@ Classic services run on IBM's Original **Classic Platform**, while Gen 2 runs on
 
 No. A version upgrade changes the major version of your database engine. A migration moves your deployment from Gen 1 (Classic) to Gen 2 (VPC). They are separate tasks, and you can do either one without the other.
 
-| | Version upgrade | Migration to Gen 2 |
+| Aspect | Version upgrade | Migration to Gen 2 |
 |---|---|---|
 | **What changes** | The major version of the database | The platform, from Classic infrastructure to VPC |
 | **Why you do it** | A major version is nearing its end of life, or you want a newer version | You want to use Gen 2 (VPC) capabilities |
@@ -62,7 +62,6 @@ No. A version upgrade changes the major version of your database engine. A migra
 Some services require your Gen 1 deployment to run a specific database version before you can migrate. In that case, upgrade the version on Gen 1 first, and then migrate to Gen 2. The requirement depends on the service, so check the migration topic for your service.
 
 For how {{site.data.keyword.databases-for}} releases and retires database versions, see [Gen 2 versioning and end-of-life policy](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-versioning-policy).
-
 
 ### Why should I choose Gen 2?
 {: #faq-2}
