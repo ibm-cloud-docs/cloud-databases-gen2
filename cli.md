@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 keywords: cloud databases, migrating, disk size, memory size, CPU size, resources, cli, postgresql administrator, cloud database cli
 
@@ -16,7 +16,6 @@ subcollection: cloud-databases-gen2
 {: #cdb-reference}
 
 [Gen 2]{: tag-purple}
-
 
 Use the {{site.data.keyword.cloud_notm}} Resource Controller CLI to create, update, and restore Gen 2 database instances, list backups, and manage users and IP addresses.
 {: shortdesc}
