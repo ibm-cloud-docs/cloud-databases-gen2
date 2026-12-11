@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 keywords: single-node, single node, beta, availability, regions, postgresql, mongodb
 
@@ -52,4 +52,4 @@ The following table shows where single-node deployments are available.
 For provisioning instructions, see the following topics:
 
 - [Provisioning for PostgreSQL](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning&interface=ui)
-- [MongoDB Enterprise Sharding](/docs/databases-for-mongodb-gen2?topic=databases-for-mongodb-gen2-enterprise-sharding-provisioning-single-node&interface=cli)
+- [MongoDB Enterprise Sharding](/docs/databases-for-mongodb-gen2?topic=databases-for-mongodb-gen2-enterprise-sharding-provisioning&interface=ui#single-node-overview)

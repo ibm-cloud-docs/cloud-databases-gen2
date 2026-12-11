@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-10"
+lastupdated: "2026-12-11"
 
 keywords: cloud databases release notes, gen 2, new regions, single-node, maintenance windows, context-based restrictions, migration, flex profiles, hpcs, key protect
 
@@ -48,7 +48,7 @@ General availability of Gen 1 to Gen 2 migration for {{site.data.keyword.databas
 {: release-note}
 
 Single-node deployments (Beta) now available for select databases
-:  {{site.data.keyword.databases-for}} now supports single-node deployments (Beta) for select databases in select regions. Single-node deployments provision a single database member instead of the default two or three-member high-availability configuration and are intended for development, testing, and proof-of-concept workloads. Single-node deployments can be converted to a high-availability deployment without requiring data migration. For more information, see [Provisioning for PostgreSQL](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning&interface=ui) and [MongoDB Enterprise Sharding](/docs/databases-for-mongodb-gen2?topic=databases-for-mongodb-gen2-enterprise-sharding-provisioning-single-node&interface=cli).
+:  {{site.data.keyword.databases-for}} now supports single-node deployments (Beta) for select databases in select regions. Single-node deployments provision a single database member instead of the default two or three-member high-availability configuration and are intended for development, testing, and proof-of-concept workloads. Single-node deployments can be converted to a high-availability deployment without requiring data migration. For more information, see [Provisioning for PostgreSQL](/docs/databases-for-postgresql-gen2?topic=databases-for-postgresql-gen2-provisioning&interface=ui) and [MongoDB Enterprise Sharding](/docs/databases-for-mongodb-gen2?topic=databases-for-mongodb-gen2-enterprise-sharding-provisioning&interface=ui#single-node-overview).
 
 Customer-defined maintenance windows now available for select databases
 :   You can now configure the days and start time for maintenance on your {{site.data.keyword.databases-for}} deployment for select databases. Customer-defined maintenance windows allow you to schedule maintenance activities during times that align with your operational requirements while ensuring critical security, reliability, and platform updates are applied. For more information, see [Customer-defined maintenance windows](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-maintenance-windows&interface=cli).

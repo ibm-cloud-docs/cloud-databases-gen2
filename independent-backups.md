@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 subcollection: cloud-databases-gen2
 
@@ -23,7 +23,7 @@ Independent backups are currently available only for {{site.data.keyword.databas
 Understand independent backups, which are separate service instances that keep your Gen 2 {{site.data.keyword.databases-for}} backup data after the source database is deleted.
 {: shortdesc}
 
-Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle. You can retain backup data even after you delete the source database instance. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#independent-backups-billing).
+Independent backups represent a fundamental shift in how {{site.data.keyword.databases-for}} Gen 2 manages backup data. Unlike traditional backups that are tightly coupled to your database instance lifecycle, independent backups exist as separate, provisionable service instances with their own lifecycle. You can retain backup data even after you delete the source database instance. Independent backups are billed as separate service instances. For more information, see [Independent backups billing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-independent-backups-billing).
 
 ## What are independent backups?
 {: #what-are-independent-backups}
@@ -725,7 +725,6 @@ Deleting a backup is permanent and cannot be undone. Ensure you no longer need t
 {: #independent-backups-next-steps}
 
 - Learn about [backup pricing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-backup).
-- Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq-backups).
 - Understand [your responsibilities](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-responsibilities-cloud-databases) for managing backups.
 
 ## Transition from coupled backups
@@ -811,5 +810,4 @@ Be aware of the following limitations:
 {: #independent-backups-next-steps-resources}
 
 - Learn about [backup pricing](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-pricing#pricing-backup).
-- Review [backup FAQs](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-faq-backups).
 - Understand [your responsibilities](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-responsibilities-cloud-databases) for managing backups.
