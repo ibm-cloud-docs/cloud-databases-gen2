@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-15"
 
 subcollection: cloud-databases-gen2
 
@@ -58,21 +58,21 @@ This architecture provides greater flexibility in managing your backup data, ena
 ### Automatic backup creation
 {: #automatic-backup-creation}
 
-When you provision a Gen 2 {{site.data.keyword.databases-for}} instance, the system automatically creates independent backup instances for your daily scheduled backups. These backups:
+When you provision a Gen 2 {{site.data.keyword.databases-for}} instance, the service automatically creates independent backup instances for your scheduled daily backups. These backups:
 
 - Are created daily according to your backup schedule
-- Persist for 30 days by default
+- Are retained for 30 days by default and can be configured from 7 days to 60 days
 - Are managed automatically by the service
 - Appear in your Resource List and Database Hub
 
 ### On-demand backup creation
 {: #ondemand-backup-creation}
 
-You can create on-demand independent backups at any time using the {{site.data.keyword.cloud_notm}} Resource Controller. These backups:
+You can create on-demand independent backups at any time by using the {{site.data.keyword.cloud_notm}} Resource Controller. These backups:
 
 - Are created immediately upon request
 - Follow the same retention policies as automatic backups
-- Can be manually deleted before expiration
+- Can be deleted manually before they expire
 - Are useful before major changes or migrations
 
 ### Backup lifecycle
@@ -80,10 +80,10 @@ You can create on-demand independent backups at any time using the {{site.data.k
 
 Independent backups follow this lifecycle:
 
-1. **Provisioning**: Backup instance is created (automatically or on-demand)
-2. **Active**: Backup is available for restore operations
-3. **Expiration**: Backup reaches end of retention period (30 days default)
-4. **Deletion**: Backup is automatically deleted or manually removed
+1. **Provisioning**: The backup instance is created automatically or on demand.
+2. **Active**: The backup is available for restore operations.
+3. **Expiration**: The backup reaches end of its retention period (30 days by default and configurable up to 60 days).
+4. **Deletion**: The backup is automatically deleted at expiration or can be deleted manually before it expires.
 
 Unlike coupled backups, independent backups can be manually deleted at any time through the Resource Controller, giving you greater control over your backup data and associated costs.
 
@@ -155,7 +155,7 @@ The backup types can be either _On-demand_ or _Automatic_. Each backup is listed
 
 Click the backup to reveal information for that specific backup, including its full ID and CRN. A **Restore** button or a pre-formatted CLI command is there for restore options.
 
-During the 30-day transition period for PostgreSQL, MongoDB, Elasticsearch,  and Redis, you can see both coupled and independent backups in this view. The service automatically deletes coupled backups after 30 days.
+During the 30-day transition period for {{site.data.keyword.databases-for-postgresql}}, {{site.data.keyword.databases-for-mongodb}}, {{site.data.keyword.databases-for-elasticsearch}},  and {{site.data.keyword.databases-for-redis}}, you can see both coupled and independent backups in this view. The service automatically deletes coupled backups after 30 days.
 {: note}
 
 ## Managing independent backups
@@ -168,10 +168,13 @@ You can configure the following features on the database instance:
 
 | Feature |  Independent backups | Configuration |
 |---------|---------------------|---------------------|
-| Retention duration | Determines when the backups can be deleted. Automatic backups are automatically deleted after the retention duration expires. On-demand backups can be manually deleted after the retention duration expires. |  Set to fixed duration of 30 days and cannot be configured. |
+| Retention duration | Determines when a backup becomes eligible for deletion. An expiration timestamp is calculated based on the backup creation time and the configured retention period. Backup copies inherit the expiration timestamp of the source backup. Automatic backups and their copies are deleted automatically when the retention period expires. On-demand backups and their copies can be deleted manually after they expire. | Defaults to 30 days and can be configured from 7 to 60 days. The retention period is specified in days. For {{site.data.keyword.databases-for-mysql}}, the retention period is fixed at 30 days and cannot be modified. |
 | Preserve backups | Determines whether backups (automatic, on-demand, and backup copies) are preserved if the database instance is deleted. | Set to false by default. Independent backups, except for on-demand backup copies, do not persist after the database instance is hard deleted. You can enable this option on a database instance, but it cannot be disabled after it is enabled. For {{site.data.keyword.databases-for-mysql}}, preserve is disabled by default and cannot be enabled. |
 | Start time | Determines the start time of one hour window during which the automatic backup is initiated on the database instance. Automatic backups are performed daily. | Set to a default value at the time of database instance provisioning and cannot be configured. |
 {: caption="Configuration features" caption-side="bottom"}
+
+Changes to this configuration apply only to backups that are created after the change is made.
+{: note}
 
 You can set the allowed configuration in the provision parameters of the database instance.
 For example, the following configuration sets the backups to be preserved even after the database is deleted:
@@ -186,7 +189,7 @@ ibmcloud resource service-instance-create \
   -g RESOURCE_GROUP \
   -p '{
     "dataservices": {
-      "backups": {"preserve": true}
+      "backups": {"preserve": true, "retention": "60d"}
     }
   }'
 ```
@@ -209,7 +212,8 @@ curl -X POST \
     "parameters": {
       "dataservices": {
         "backups": {
-          "preserve": true
+          "preserve": true,
+          "retention": "60d"
         }
       }
     }
@@ -259,7 +263,7 @@ resource "ibm_database" "backup_configuration_test" {
 {: #independent-ondemand-backup-ui}
 {: ui}
 
-If you plan to make major changes to your instance, like scaling or removing databases, tables, collections, on-demand backups are useful. It can also be useful if you need to back up on a schedule. On-demand backups are kept for 30 days.
+On-demand backups are useful before making major changes to your deployment, such as scaling resources or deleting databases, tables, or collections. You can also use on-demand backups to create backups on a custom schedule.
 
 To create a manual backup in the UI, go to the **Backups and restore** tab of your instance then click **Create backup**. A message is displayed that a backup is in progress, and an on-demand backup is added to the list of available backups.
 
@@ -559,13 +563,13 @@ Cross-region copy allows you to create a copy of an independent backup in anothe
 ### Availability of cross-region copy
 {: #cross-region-copy-availability}
 
-| Database                      | Supported regions            |
-|-------------------------------|------------------------------|
-| PostgreSQL                    | `ca-mon`, `in-che`, `in-mum` |
-| MongoDB Enterprise            | `ca-mon`, `in-che`, `in-mum` |
-| MongoDB Sharding              | `ca-mon`, `in-che`, `in-mum` |
-| Elasticsearch Enterprise      | `ca-mon`, `in-che`, `in-mum` |
-| Redis                         | `ca-mon`, `in-che`, `in-mum` |
+| Database | Supported regions |
+| --- | --- |
+| {{site.data.keyword.databases-for-postgres}}                      | `ca-mon`, `in-che`, `in-mum` |
+| {{site.data.keyword.databases-for-mongodb}} Enterprise            | `ca-mon`, `in-che`, `in-mum` |
+| {{site.data.keyword.databases-for-mongodb}} Sharding              | `ca-mon`, `in-che`, `in-mum` |
+| {{site.data.keyword.databases-for-elasticsearch}} Enterprise      | `ca-mon`, `in-che`, `in-mum` |
+| {{site.data.keyword.databases-for-redis}}                         | `ca-mon`, `in-che`, `in-mum` |
 {: caption="Cross-region copy availability" caption-side="bottom"}
 
 A backup can be copied only when it is in the **Active** state. The target region must be different from the source region.
@@ -737,13 +741,13 @@ The transition from coupled backups to independent backups varies by database se
 
 | Database  | Regions |
 |---|---|
-| PostgreSQL                 | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
-| MongoDB Enterprise         | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
-| MongoDB Sharding           | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
-| Redis                      | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
-| Elasticsearch              | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
-| Elasticsearch Standard     | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
-{: caption="Databases enabled with independent backups" caption-side="bottom"}
+| {{site.data.keyword.databases-for-postgresql}}                 | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
+| {{site.data.keyword.databases-for-mongodb}} Enterprise         | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
+| {{site.data.keyword.databases-for-mongodb}} Sharding           | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
+| {{site.data.keyword.databases-for-redis}}                      | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
+| {{site.data.keyword.databases-for-elasticsearch}}              | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
+| {{site.data.keyword.databases-for-elasticsearch}} Standard     | `au-syd`, `ca-mon`, `eu-de`, `eu-es`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-gb`, `br-sao`, `jp-osa`, `jp-tok`, `ca-tor` |
+{: caption="{{site.data.keyword.databases-for}} enabled with independent backups" caption-side="bottom"}
 
 The databases listed in the table are transitioning from coupled backups to independent backups in the specified regions.
 
@@ -804,7 +808,7 @@ Be aware of the following limitations:
 - Independent backups cannot be downloaded; use database-specific tools (for example, `mysqldump`, `pg_dump`, or `mongodump`) for local backups.
 - Backup retention duration is not yet configurable (30 days default).
 - You can create up to 50 on-demand backups per database instance.
-- On-demand backup on MySQL is not supported.
+- On-demand backup on {{site.data.keyword.databases-for-mysql}} is not supported.
 
 ## Related resources for independent backups
 {: #independent-backups-next-steps-resources}
