@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-16"
 
 keywords: maintenance window, maintenance start time, scheduled maintenance, emergency maintenance, postgresql maintenance window, mongodb maintenance window
 
@@ -27,8 +27,9 @@ Set the days and start time for maintenance on your deployment. {{site.data.keyw
 
 Customer-defined maintenance windows are available for:
 
-- {{site.data.keyword.databases-for-postgresql}} in `eu-de`.
-- {{site.data.keyword.databases-for-mongodb}} Enterprise Edition in `eu-de`. 
+- {{site.data.keyword.databases-for-postgresql}} in `ca-mon`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-es`, `eu-de`, `eu-gb`, `au-syd`, `ca-tor`, `br-sao`, `jp-osa`, `jp-tok`.
+- {{site.data.keyword.databases-for-mongodb}} Enterprise Edition in `ca-mon`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-es`, `eu-de`, `eu-gb`, `au-syd`, `ca-tor`, `br-sao`, `jp-osa`, `jp-tok`.
+- {{site.data.keyword.databases-for-mongodb}} Community Edition in `ca-mon`, `in-che`, `in-mum`, `us-east`, `us-south`, `eu-es`, `eu-de`, `eu-gb`, `au-syd`, `ca-tor`, `br-sao`, `jp-osa`, `jp-tok`.
 
 Support for more databases and regions will be added over time.
 
