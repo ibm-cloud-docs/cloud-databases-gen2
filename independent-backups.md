@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-15"
+lastupdated: "2026-12-17"
 
 subcollection: cloud-databases-gen2
 
@@ -241,7 +241,7 @@ resource "ibm_database" "backup_configuration_test" {
   location          = "<GEN2-REGION>"
   service_endpoints = "private"
   backups {
-    retention = 30
+    retention = "30d"
     preserve = true
     automatic_backups {
       copy {
@@ -806,7 +806,7 @@ Be aware of the following limitations:
 
 - Bulk operations (bulk copy, bulk delete) are not supported.
 - Independent backups cannot be downloaded; use database-specific tools (for example, `mysqldump`, `pg_dump`, or `mongodump`) for local backups.
-- Backup retention duration is not yet configurable (30 days default).
+- For {{site.data.keyword.databases-for-mysql}}, the backup retention duration is fixed at 30 days and cannot be modified.
 - You can create up to 50 on-demand backups per database instance.
 - On-demand backup on {{site.data.keyword.databases-for-mysql}} is not supported.
 

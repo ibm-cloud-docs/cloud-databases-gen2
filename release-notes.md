@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-17"
 
 keywords: cloud databases release notes, gen 2, new regions, single-node, maintenance windows, context-based restrictions, migration, flex profiles, hpcs, key protect
 
@@ -21,6 +21,13 @@ content-type: release-note
 
 See what changed in Gen 2 {{site.data.keyword.databases-for}} on VPC, from new regions and general availability to feature, pricing, and migration updates, by date.
 {: shortdesc}
+
+## 17 December 2026
+{: #cloud-databases-gen2-17dec2026}
+{: release-note}
+
+Configurable backup retention duration now available
+:  You can now configure how long independent backups are kept before they expire on {{site.data.keyword.databases-for}} Gen 2 databases. The default retention duration is 30 days, and you can set it from 7 to 60 days in the provisioning parameters of your database instance by using the CLI, API, or Terraform. The new setting applies only to backups that are created after the change. For {{site.data.keyword.databases-for-mysql}}, the retention duration is fixed at 30 days and can't be changed. For more information, see [Configuring the database instance for independent backups](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-independent-backups&interface=cli#configuring-instance).
 
 ## 10 December 2026
 {: #cloud-databases-gen2-10dec2026}
