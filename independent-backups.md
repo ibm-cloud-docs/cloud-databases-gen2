@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-15"
+lastupdated: "2026-12-17"
 
 subcollection: cloud-databases-gen2
 
@@ -241,7 +241,7 @@ resource "ibm_database" "backup_configuration_test" {
   location          = "<GEN2-REGION>"
   service_endpoints = "private"
   backups {
-    retention = 30
+    retention = "30d"
     preserve = true
     automatic_backups {
       copy {
